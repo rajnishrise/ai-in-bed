@@ -8,7 +8,9 @@
 
 **Decisions:** default OmniVoice weights are non-commercial (CC-BY-NC) and the site runs ads, so the skill prefers dots.tts (Apache-2.0, GPU) or PocketTTS (CC-BY-4.0, CPU).
 
-**Needs owner:** which computer (Mac/GPU?), a 10-20 s reference clip of a voice they may use (own voice?), install VoiceStudio, merge PR.
+**Laptop:** RTX 3050 with 6 GB VRAM, 16 GB RAM, so the engine is PocketTTS (dots.tts doesn't fit).
+
+**Needs owner:** on the laptop: a 10-20 s reference clip of a voice they may use (own voice?), install VoiceStudio, merge PR.
 
 **Not verified:** no audio generated yet, so no comparison with Kokoro.
 

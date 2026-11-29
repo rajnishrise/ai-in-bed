@@ -10,7 +10,7 @@ VoiceStudio ([debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio), 
 ## Where it runs
 
 - **Not in a cloud session.** Every engine downloads its weights from Hugging Face, which the cloud proxy blocks. Tested 2026-11-29: huggingface.co, hf-mirror.com and modelscope.cn all refused.
-- **Run it on the owner's computer through Remote Control.** Start the Remote Control session in the reel's folder and give it the steps below. The app must be installed there (`brew install --cask debpalash/tap/voicestudio` on a Mac, or the installer from its releases page) and open.
+- **Run it on the owner's computer through Remote Control.** Start the Remote Control session in the reel's folder and give it the steps below. The app must be installed there (Windows: the EXE installer from its GitHub releases page; Mac: `brew install --cask debpalash/tap/voicestudio`) and open.
 - If the computer is off or VoiceStudio is not installed, say so and use the cloud Kokoro pipeline (see the reels memory) or an ElevenLabs file the owner supplies. Never fake a "VoiceStudio" result.
 
 ## Pick the engine (licence first)
@@ -23,6 +23,8 @@ AI in Bed runs ads and the Instagram account promotes the site, so treat reels a
 | PocketTTS | CC-BY-4.0, accept in app | CPU, fast | **Yes** on a laptop. Needs a reference clip. Credit "Voice: Kyutai Pocket TTS" in the caption. |
 | VoiceStudio default (OmniVoice) | CC-BY-NC (non-commercial) | 6 GB GPU or CPU | **No** for published reels unless the owner OKs it. Fine for trying voices out. |
 | IndexTTS 2.5, Supertonic-3, MOSS | bilibili licence / OpenRAIL-M / unreviewed | varies | Only after the owner reads the licence. |
+
+**Owner's laptop (2026-11-29):** NVIDIA RTX 3050 with 6 GB of VRAM and 16 GB of RAM. dots.tts does not fit (it needs 12 GB or more) and has no Windows install, so use **PocketTTS** there. OmniVoice fits in 6 GB but is non-commercial, so use it only to try voices out.
 
 Check what is installed with `GET /v1/audio/voices` and the Model Catalogue. Ask before downloading a model (they are several GB).
 
