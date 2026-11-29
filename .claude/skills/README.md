@@ -1,4 +1,4 @@
-# Video skills
+# Video and voice skills
 
 Skills Claude loads when it makes videos (Instagram reels) for AI in Bed. They change nothing on the website.
 
@@ -10,6 +10,7 @@ Skills Claude loads when it makes videos (Instagram reels) for AI in Bed. They c
 | remotion-render | Rendering videos and stills | same | same |
 | remotion-toolkit | Motion craft rules, custom transitions (glitch, light leak, zoom blur, ...) in `transitions/` | [digitalsamba/claude-code-video-toolkit](https://github.com/digitalsamba/claude-code-video-toolkit) @ 29995dc | MIT |
 | ffmpeg | FFmpeg recipes for prep and platform export | same | MIT |
+| voicestudio-voiceover | Reel voiceovers with [VoiceStudio](https://github.com/debpalash/VoiceStudio) on the owner's computer (written for this repo, no code copied) | ours | VoiceStudio app is AGPL-3.0; each voice model has its own licence, see the skill |
 
 Remotion is free for individuals and companies with up to 3 employees; larger companies need a company license.
 

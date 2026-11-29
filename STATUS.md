@@ -1,5 +1,17 @@
 # Status
 
+## VoiceStudio voiceover skill (2026-11-29, branch claude/project-thread-thfjel)
+
+**Goal:** reel voiceovers that sound natural and clear (Kokoro sounded sloppy; last reel used ElevenLabs).
+
+**Done:** skill `.claude/skills/voicestudio-voiceover/SKILL.md` (draft PR). Finding: VoiceStudio can't run in a cloud session (Hugging Face model downloads blocked), so it runs on the owner's computer via Remote Control.
+
+**Decisions:** default OmniVoice weights are non-commercial (CC-BY-NC) and the site runs ads, so the skill prefers dots.tts (Apache-2.0, GPU) or PocketTTS (CC-BY-4.0, CPU).
+
+**Needs owner:** which computer (Mac/GPU?), a 10-20 s reference clip of a voice they may use (own voice?), install VoiceStudio, merge PR.
+
+**Not verified:** no audio generated yet, so no comparison with Kokoro.
+
 ## AdSense (2026-11-28, branch claude/project-thread-u79a38)
 
 **Goal:** run AdSense on www.aiinbed.com without hurting the reading experience.
