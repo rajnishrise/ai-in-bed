@@ -1,5 +1,15 @@
 # Status
 
+## Impressions drop + next enhancements (2026-12-06, branch claude/project-thread-92bu3d)
+
+**Goal:** explain the 2-day drop in Google web impressions, then ship the next AEO/SEO/blog/security round.
+
+**Findings (checked live 2026-12-06):** no site change since PR #14 (2026-11-28). Home, blog, /learn, /glossary, sitemap (167 URLs), robots, ads.txt all 200; canonical correct; no noindex. Ad slots still hidden (PR #15 unmerged), so no ad layout shift. npm audit: 0 vulnerabilities. Google's December 2026 core update is preannounced but not rolling out yet (as of 2026-12-06). Likely cause: last 2 days in Search Console are incomplete + weekend dip (Dec 5-6 = Sat/Sun) on small numbers.
+
+**Gaps found:** no security headers except HSTS (no CSP, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame-ancestors). next 16.4.6 -> 16.5.0 available.
+
+**Needs owner:** GSC numbers (Performance, last 28 days vs previous, Date view) to confirm; OK on the plan before building.
+
 ## AdSense (2026-11-28, branch claude/project-thread-u79a38)
 
 **Goal:** run AdSense on www.aiinbed.com without hurting the reading experience.
