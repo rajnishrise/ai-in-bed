@@ -112,6 +112,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/review">Review</Link>
               <Link href="/resources">Library</Link>
               <Link href="/glossary">Glossary</Link>
+              <Link href="/compare">Compare</Link>
               <Link href="/blog">Blog</Link>
               <Link href="/everyday-ai">Everyday AI</Link>
               <Link href="/new">What&apos;s new</Link>

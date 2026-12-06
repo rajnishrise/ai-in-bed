@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { glossary } from "@/content/glossary";
 import { termExamples } from "@/content/glossary-examples";
 import { termSeo } from "@/content/glossary-seo";
+import { comparisonsForTerm, vsLabel } from "@/content/compare";
 import { PopularGuides } from "@/components/PopularGuides";
 import { Faq } from "@/components/Faq";
 import { Icon } from "@/components/Icon";
@@ -168,6 +169,26 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
                 <Link href={blogPath(p)}>
                   <span>{p.title}</span>
                   <span className="muted">{p.topic}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {comparisonsForTerm(term.term).length > 0 && (
+        <>
+          <h2 className="section-title" style={{ marginTop: 40 }}>
+            Compare it
+          </h2>
+          <ul className="link-list">
+            {comparisonsForTerm(term.term).map((c) => (
+              <li key={c.slug}>
+                <Link href={`/compare/${c.slug}`}>
+                  <span>
+                    {vsLabel(c)}
+                  </span>
+                  <Icon name="arrow" size={15} />
                 </Link>
               </li>
             ))}

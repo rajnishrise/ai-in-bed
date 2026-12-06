@@ -149,6 +149,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         <h1>{post.title}</h1>
         <p className="lead">{post.description}</p>
         <p className="lesson-meta">
+          By the <Link href="/about#editorial">{SITE_NAME} team</Link> <span aria-hidden>·</span>{" "}
           <time dateTime={post.published}>{fmt(post.published)}</time>
           {post.updated && (
             <>

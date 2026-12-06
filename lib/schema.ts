@@ -15,6 +15,8 @@ export const organization = {
   url: absoluteUrl("/"),
   logo: absoluteUrl("/icons/512"),
   sameAs: [INSTAGRAM_URL, REPO_URL],
+  publishingPrinciples: absoluteUrl("/about#editorial"),
+  correctionsPolicy: absoluteUrl("/about#editorial"),
 };
 
 export const website = {
@@ -83,7 +85,7 @@ export const contentDates = {
   certificates: "2026-10-26",
   plan: "2026-10-26",
   contribute: "2026-10-16",
-  about: "2026-11-26",
+  about: "2026-12-07",
 };
 
 const newest = (...dates: (string | undefined)[]) => dates.filter(Boolean).sort().at(-1)!;

@@ -1,5 +1,22 @@
 # Status
 
+## Impressions drop + next enhancements (2026-12-07, branch claude/project-thread-92bu3d)
+
+**Goal:** explain the 2-day drop in Google web impressions, then ship the next AEO/SEO/blog/security round.
+
+**Diagnosis (live check 2026-12-06):** no site change since PR #14 (11-28); all pages 200, canonical/sitemap/robots fine, ad slots still hidden (PR #15). Likely Search Console lag + weekend dip on small numbers. Dec 2026 core update preannounced, not rolling yet.
+
+**Owner said "go with all updates" (2026-12-07). Built in this branch:**
+- Security: enforced CSP (object-src none, base-uri, frame-ancestors, form-action, upgrade-insecure-requests) + full allow-list CSP in Report-Only (AdSense, Vercel, Pyodide); nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP; no X-Powered-By. Next 16.5.0, React 19.3.1. npm audit 0.
+- AEO: "By the AI in Bed team" byline on blog posts, /about#editorial standards, Organization publishingPrinciples + correctionsPolicy.
+- Blog round 3 (content/blog-new.ts): LLM, MCP, open vs closed models, reasoning models, multimodal AI, AI alignment.
+- /compare hub + 8 X-vs-Y pages (content/compare.ts), linked from glossary terms, sitemap, footer, llms.txt, search.
+- Speed: home HTML 281 KB -> 111 KB, /learn 242 -> 74 KB (LevelMeter no longer serialises whole lessons); diffusion graphic 700 rects -> 30 paths (lesson page 355 -> 187 KB).
+
+**Decisions:** full CSP report-only first, because a strict CSP can silently break AdSense and the Python runner; enforce after a week with no reports.
+
+**Needs owner:** merge PR; then GSC Request indexing for /compare and the 6 new posts; send the GSC Performance chart.
+
 ## AdSense (2026-11-28, branch claude/project-thread-u79a38)
 
 **Goal:** run AdSense on www.aiinbed.com without hurting the reading experience.

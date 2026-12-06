@@ -19,6 +19,33 @@ export type Visual = {
 };
 
 export const blogVisuals: Record<string, Visual> = {
+  "what-is-a-large-language-model": {
+    motifs: ["tokens", "brain", "books"],
+    alt: "Illustration of a string of word tokens between a brain and a stack of books, standing for a language model that learned from huge amounts of text.",
+    figure: { graphic: "next-token", caption: "An LLM writes by predicting the next token, again and again, picking from the most likely options." },
+  },
+  "what-is-mcp-model-context-protocol": {
+    motifs: ["puzzle", "tools", "database"],
+    alt: "Illustration of a puzzle piece between a toolbox and a database, standing for a standard plug that connects AI assistants to tools and data.",
+  },
+  "open-source-vs-closed-ai-models": {
+    motifs: ["lock", "balance", "code"],
+    alt: "Illustration of a padlock and a balance scale beside code brackets, standing for weighing closed AI models against open ones.",
+  },
+  "what-are-reasoning-models": {
+    motifs: ["bulb", "loop", "hourglass"],
+    alt: "Illustration of a light bulb between a loop arrow and an hourglass, standing for an AI that thinks step by step before answering.",
+    figure: { graphic: "rl-loop", caption: "Reasoning models learn by reinforcement: try a chain of thought, get rewarded when the answer checks out, and repeat." },
+  },
+  "what-is-multimodal-ai": {
+    motifs: ["eye", "wave", "picture"],
+    alt: "Illustration of an eye between a sound wave and a picture frame, standing for AI that sees, hears and reads.",
+    figure: { graphic: "embeddings", caption: "Multimodal models map words, images and sounds into one shared space, so similar meanings land close together." },
+  },
+  "what-is-ai-alignment": {
+    motifs: ["compass", "shield", "target"],
+    alt: "Illustration of a compass between a shield and a target, standing for keeping AI pointed at the goals people intend.",
+  },
   "how-does-chatgpt-work": {
     motifs: ["chat", "tokens", "brain"],
     alt: "Illustration of a chat bubble between a string of word tokens and a brain, standing for how ChatGPT turns text into answers.",

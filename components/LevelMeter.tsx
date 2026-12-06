@@ -1,12 +1,15 @@
 "use client";
 
-import type { Level } from "@/content/types";
 import { useProgress } from "./progress";
 
-export function LevelMeter({ level }: { level: Level }) {
+/**
+ * Progress bar for one level. Takes only the level id and lesson slugs: passing the whole Level object
+ * would serialise every lesson's full text into the page's client payload.
+ */
+export function LevelMeter({ levelId, slugs }: { levelId: string; slugs: string[] }) {
   const { isDone } = useProgress();
-  const n = level.lessons.filter((l) => isDone(`${level.id}/${l.slug}`)).length;
-  const total = level.lessons.length;
+  const n = slugs.filter((s) => isDone(`${levelId}/${s}`)).length;
+  const total = slugs.length;
   return (
     <div className="meter" aria-label={`${n} of ${total} lessons finished`}>
       <div className="meter-track">
