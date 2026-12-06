@@ -757,9 +757,16 @@ function Diffusion() {
                 <circle cx={x + 40} cy={y + 16} r={8} className="f2" />
                 <path d={`M${x} ${y + 56} L${x + 20} ${y + 24} L${x + 34} ${y + 42} L${x + 42} ${y + 32} L${x + 56} ${y + 56} Z`} className="f3" />
               </g>
-              {noise[k].map((n, i) => (
-                <rect key={i} x={x + n.x} y={y + n.y} width={2.5} height={2.5} className={n.c} opacity={n.o} />
-              ))}
+              {/* Noise specks drawn as a few combined paths (by colour and opacity band), not hundreds of rects. */}
+              {(["fink", "fmuted"] as const).flatMap((c) =>
+                [0.45, 0.68, 0.9].map((o, band) => {
+                  const d = noise[k]
+                    .filter((n) => n.c === c && (n.o < 0.57 ? 0 : n.o < 0.79 ? 1 : 2) === band)
+                    .map((n) => `M${(x + n.x).toFixed(1)} ${(y + n.y).toFixed(1)}h2.5v2.5h-2.5z`)
+                    .join("");
+                  return d ? <path key={`${c}${o}`} d={d} className={c} opacity={o} /> : null;
+                }),
+              )}
             </g>
             <rect x={x} y={y} width={56} height={56} rx={8} className="sline" fill="none" />
             <text x={x + 28} y={130} textAnchor="middle" className="t-xs muted">

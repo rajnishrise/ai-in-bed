@@ -81,6 +81,20 @@ export default function AboutPage() {
         installed on your phone&apos;s home screen.
       </p>
 
+      <h2 id="editorial" className="section-title" style={{ marginTop: 36 }}>
+        Editorial standards
+      </h2>
+      <p>
+        Lessons, blog posts, comparisons and guides are written by the AI in Bed team with AI help, then checked against
+        the primary sources they cite: research papers, official documentation and university courses. Every page starts
+        with a short, direct answer and lists its sources so you can verify it.
+      </p>
+      <p>
+        Each page shows when it was published or last reviewed. When tools, prices or facts change we update the page and
+        its date. Spotted a mistake? Every page has a &ldquo;Suggest an edit&rdquo; link, and corrections are made in the
+        open on GitHub.
+      </p>
+
       <h2 className="section-title" style={{ marginTop: 36 }}>
         Open source
       </h2>

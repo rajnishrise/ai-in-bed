@@ -8,6 +8,7 @@
  */
 
 import { morePosts } from "./blog-more";
+import { newPosts } from "./blog-new";
 
 export type BlogBlock = string | string[] | { ol: string[] } | { tip: string };
 
@@ -898,6 +899,7 @@ export const posts: BlogPost[] = [
     ],
   },
   ...morePosts,
+  ...newPosts,
 ];
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);

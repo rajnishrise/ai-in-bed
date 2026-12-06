@@ -8,6 +8,15 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    date: "2026-12-07",
+    title: "Six new guides and side-by-side comparisons",
+    notes: [
+      "New blog guides: what a large language model is, what MCP (Model Context Protocol) is, open-source vs closed AI models, reasoning models, multimodal AI, and AI alignment for beginners.",
+      "A new Compare section puts commonly confused ideas side by side: supervised vs unsupervised learning, classification vs regression, overfitting vs underfitting, precision vs recall, training vs inference, CNN vs transformer, parameters vs hyperparameters, and chatbot vs AI agent.",
+    ],
+    lessons: [],
+  },
+  {
     date: "2026-11-26",
     title: "Everyday AI: the best tools for every job",
     notes: [

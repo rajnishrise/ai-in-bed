@@ -1,5 +1,6 @@
 import { levels, totalLessons } from "@/content";
 import { sortedPosts } from "@/content/blog";
+import { comparisons, vsLabel } from "@/content/compare";
 import { everydayGuides } from "@/content/everyday";
 import { glossary } from "@/content/glossary";
 import { resources } from "@/content/resources";
@@ -41,6 +42,9 @@ export function GET() {
     "",
     "## Blog: common AI questions, answered",
     ...sortedPosts.map((p) => `- [${p.title}](${absoluteUrl(`/blog/${p.slug}.md`)}): ${p.answer}`),
+    "",
+    "## Compare: commonly confused AI ideas, side by side",
+    ...comparisons.map((c) => `- [${vsLabel(c)}](${absoluteUrl(`/compare/${c.slug}`)}): ${c.answer}`),
     "",
     "## Everyday AI: the best tools for each job, free and open-source first",
     `- [Everyday AI guides](${absoluteUrl("/everyday-ai")}): practical guides to using AI for everyday work, with a free and open-source pick for each job.`,

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { lessonKey, levels } from "@/content";
 import { posts } from "@/content/blog";
+import { comparisons } from "@/content/compare";
 import { everydayGuides } from "@/content/everyday";
 import { glossary } from "@/content/glossary";
 import { resourceGuides } from "@/content/resource-guides";
@@ -31,6 +32,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(p.updated ?? p.published),
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    { url: absoluteUrl("/compare"), lastModified: new Date(comparisons.map((c) => c.updated ?? c.published).sort().at(-1)!), changeFrequency: "monthly", priority: 0.8 },
+    ...comparisons.map((c) => ({
+      url: absoluteUrl(`/compare/${c.slug}`),
+      lastModified: new Date(c.updated ?? c.published),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     { url: absoluteUrl("/everyday-ai"), lastModified: new Date(everydayGuides.map((g) => g.updated ?? g.published).sort().at(-1)!), changeFrequency: "weekly", priority: 0.9 },
     ...everydayGuides.map((g) => ({

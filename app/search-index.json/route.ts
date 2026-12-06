@@ -1,5 +1,6 @@
 import { levels } from "@/content";
 import { postText, posts } from "@/content/blog";
+import { comparisons, vsLabel } from "@/content/compare";
 import { everydayGuides, everydayText } from "@/content/everyday";
 import { glossary } from "@/content/glossary";
 import { resources } from "@/content/resources";
@@ -44,6 +45,16 @@ export function GET() {
       meta: `Blog · ${p.topic}`,
       text: p.description,
       hay: `${p.title} ${p.seoTitle} ${postText(p)}`.toLowerCase(),
+    });
+  }
+  for (const c of comparisons) {
+    items.push({
+      kind: "Blog",
+      title: vsLabel(c),
+      href: `/compare/${c.slug}`,
+      meta: "Compare",
+      text: c.description,
+      hay: `${c.title} ${c.answer} ${c.rows.map((r) => `${r.aspect} ${r.a} ${r.b}`).join(" ")}`.toLowerCase(),
     });
   }
   for (const g of everydayGuides) {

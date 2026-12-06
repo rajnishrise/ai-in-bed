@@ -4053,3 +4053,27 @@ html[data-warm="on"][data-theme="morning"] body::before {
 @media print {
   .ad-slot { display: none; }
 }
+
+/* ---------- Compare (X vs Y) pages ---------- */
+.compare-when {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.compare-when .term-box {
+  margin: 0;
+}
+
+/* Two-column comparison tables fit a phone without sideways scrolling. */
+.compare.compare-pair {
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  .compare.compare-pair th,
+  .compare.compare-pair td {
+    padding: 10px 9px;
+    font-size: 0.82rem;
+  }
+}

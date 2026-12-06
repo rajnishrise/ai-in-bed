@@ -116,7 +116,7 @@ export default function Home() {
               <span className="level-foot">
                 {level.lessons.length} lessons · about {level.lessons.reduce((n, l) => n + l.minutes, 0)} min
               </span>
-              <LevelMeter level={level} />
+              <LevelMeter levelId={level.id} slugs={level.lessons.map((l) => l.slug)} />
             </Link>
           ))}
         </div>
