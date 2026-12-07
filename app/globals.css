@@ -4121,3 +4121,4 @@ html[data-warm="on"][data-theme="morning"] body::before {
   color: var(--muted);
 }
 .explain-sheet .term-sheet-def { color: var(--ink); }
+.explain-btn-inline { align-self: flex-start; margin: 4px 0 2px; }
