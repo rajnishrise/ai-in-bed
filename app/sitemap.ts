@@ -3,6 +3,7 @@ import { lessonKey, levels } from "@/content";
 import { posts } from "@/content/blog";
 import { comparisons } from "@/content/compare";
 import { everydayGuides } from "@/content/everyday";
+import { caseStudies } from "@/content/case-studies";
 import { glossary } from "@/content/glossary";
 import { resourceGuides } from "@/content/resource-guides";
 import { tracks } from "@/content/tracks";
@@ -47,6 +48,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    { url: absoluteUrl("/case-studies"), lastModified: new Date(caseStudies.map((c) => c.updated ?? c.published).sort().at(-1)!), changeFrequency: "monthly", priority: 0.8 },
+    ...caseStudies.map((c) => ({
+      url: absoluteUrl(`/case-studies/${c.slug}`),
+      lastModified: new Date(c.updated ?? c.published),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    { url: absoluteUrl("/demos/digit-reader"), lastModified: new Date("2026-12-07"), changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/learn-ai-in-30-days"), lastModified: d(contentDates.plan), changeFrequency: "monthly", priority: 0.9 },
     ...levels.map((l) => ({
       url: absoluteUrl(`/level/${l.id}`),
