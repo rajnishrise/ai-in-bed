@@ -1,5 +1,19 @@
 # Status
 
+## Explain buttons, case studies, demo, home preview (2026-12-07, branch claude/project-thread-q9elsj)
+
+**Goal:** adopt 3 ideas from LearnML review: (1) ✦ Explain this on lesson cards + glossary terms, pre-written, no live AI; (2) real-company case studies, cited, 5-min reads; (5) a tiny in-browser AI demo loaded only on its own page. Plus a home "video play" preview so visitors see what to expect.
+
+**Assumptions (told owner, not yet corrected):** explain = "say it simpler" + everyday example per card (173 cards, 73 terms); ~8 case studies at /case-studies linked from Everyday AI; demo = draw-a-digit at /demos; home preview = short looping preview of swipe, quiz, lab.
+
+**Decisions (owner, 2026-12-07):** home preview = A, drawn SVG/CSS phone loop (~10 KB, both themes, no video file). Case study layout = D, article with 4 fact tiles on top, then story, timeline, sources (mockup: project files ai-in-bed-previews/explain-cases/case-study-layouts.png).
+
+**Constraints:** keep Candlelight/paper themes, original SVG only, home page stays ~111 KB.
+
+**Progress:** ExplainThis component (bottom sheet, reuses term-sheet styles); explanations written for beginner + intermediate cards.
+
+**Next:** advanced explanations, glossary simple versions, phone loop, case studies, digit demo.
+
 ## Impressions drop + next enhancements (2026-12-07, branch claude/project-thread-92bu3d)
 
 **Goal:** explain the 2-day drop in Google web impressions, then ship the next AEO/SEO/blog/security round.
