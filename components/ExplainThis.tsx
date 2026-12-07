@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { createPortal } from "react-dom";
 import { track } from "@vercel/analytics";
 import { Icon } from "./Icon";
 import { RichText } from "./RichText";
@@ -42,7 +43,8 @@ export function ExplainThis({ title, simple, example }: { title: string; simple:
       <button type="button" className="explain-btn" onClick={toggle} aria-expanded={open} aria-controls={id}>
         <span aria-hidden>✦</span> Explain this
       </button>
-      {open && (
+      {open &&
+        createPortal(
         <span id={id} className="term-sheet explain-sheet" role="dialog" aria-label={`Simpler explanation of ${title}`}>
           <span className="term-sheet-head">
             <span className="term-sheet-kicker">✦ In plain words</span>
@@ -60,8 +62,9 @@ export function ExplainThis({ title, simple, example }: { title: string; simple:
               <RichText text={example} />
             </span>
           )}
-        </span>
-      )}
+        </span>,
+          document.body,
+        )}
     </>
   );
 }

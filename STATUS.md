@@ -2,17 +2,19 @@
 
 ## Explain buttons, case studies, demo, home preview (2026-12-07, branch claude/project-thread-q9elsj)
 
-**Goal:** adopt 3 ideas from LearnML review: (1) ✦ Explain this on lesson cards + glossary terms, pre-written, no live AI; (2) real-company case studies, cited, 5-min reads; (5) a tiny in-browser AI demo loaded only on its own page. Plus a home "video play" preview so visitors see what to expect.
+**Goal:** adopt 3 ideas from the LearnML review: ✦ Explain this (pre-written, no live AI), real-company case studies (cited), a tiny in-browser AI demo loaded only on its own page. Plus a home "what to expect" preview.
 
-**Assumptions (told owner, not yet corrected):** explain = "say it simpler" + everyday example per card (173 cards, 73 terms); ~8 case studies at /case-studies linked from Everyday AI; demo = draw-a-digit at /demos; home preview = short looping preview of swipe, quiz, lab.
+**Decisions (owner, 2026-12-07):** home preview = A, drawn HTML/CSS phone loop (no video, both themes, reduced-motion safe). Case study layout = D, article with 4 fact tiles first, then problem, systems, timeline, results, limits, sources.
 
-**Decisions (owner, 2026-12-07):** home preview = A, drawn SVG/CSS phone loop (~10 KB, both themes, no video file). Case study layout = D, article with 4 fact tiles on top, then story, timeline, sources (mockup: project files ai-in-bed-previews/explain-cases/case-study-layouts.png).
+**Built (build + type check pass, screenshots in project files ai-in-bed-previews/explain-cases/):**
+- Explain this: components/ExplainThis.tsx (sheet portalled to body, since an ancestor breaks position:fixed); content/explain*.ts covers all 173 cards; content/explain-terms.ts all 73 terms (lesson glossary sheets + term pages). @types/react-dom added for createPortal.
+- Home: components/HomePreview.tsx (CSS keyframes, 15 s loop) + 4 case studies section. Home HTML 111 KB -> 124 KB.
+- Case studies: content/case-studies.ts (8, [n] citations checked at build by lib/case-studies.ts), /case-studies hub + pages + OG images, sitemap, search, llms.txt, footer, Everyday AI link.
+- Demo: /demos/digit-reader, components/DigitReader.tsx, model public/models/digits-mlp.bin (784-128-64-10 MLP, int8, 110.8 KB, 98.5% MNIST test), trained by scripts/train-digits.py.
 
-**Constraints:** keep Candlelight/paper themes, original SVG only, home page stays ~111 KB.
+**Needs owner:** review and merge the PR; GSC Request indexing for /case-studies and /demos/digit-reader after deploy.
 
-**Progress:** ExplainThis component (bottom sheet, reuses term-sheet styles); explanations written for beginner + intermediate cards.
-
-**Next:** advanced explanations, glossary simple versions, phone loop, case studies, digit demo.
+**Open to-dos:** case studies read in ~3 min; can lengthen toward 5 min. More demos later (same lazy pattern).
 
 ## Impressions drop + next enhancements (2026-12-07, branch claude/project-thread-92bu3d)
 
