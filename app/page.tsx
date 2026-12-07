@@ -8,6 +8,7 @@ import { Icon, type IconName } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { LevelMeter } from "@/components/LevelMeter";
 import { HeroMoon } from "@/components/HeroMoon";
+import { HomePreview } from "@/components/HomePreview";
 import { MoonPhase } from "@/components/MoonPhase";
 import { Tonight } from "@/components/Tonight";
 import { TrackGrid } from "@/components/TrackGrid";
@@ -98,6 +99,8 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <HomePreview />
 
       <div className="wrap section">
         <Tonight lessons={lessonRefs} tracks={tracks.map(({ id, name, steps }) => ({ id, name, steps }))} />
