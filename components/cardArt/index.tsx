@@ -168,3 +168,16 @@ export function ArtThumb({ motif, seedKey }: { motif: string; seedKey: string })
     </span>
   );
 }
+
+/** Just the drawing, for places that frame it themselves (learning paths). */
+export function MotifSvg({ motif, className = "ca-motif" }: { motif: string; className?: string }) {
+  const Draw = MOTIFS[motif] ?? MOTIFS.moon;
+  return (
+    <svg className={className} viewBox="0 0 100 100" focusable="false" aria-hidden>
+      <Draw />
+    </svg>
+  );
+}
+
+/** One of the four theme accents, picked steadily from a key. */
+export const accentFor = (seedKey: string) => `var(--${toneFor(seedKey)})`;

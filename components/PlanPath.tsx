@@ -4,12 +4,25 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { PlanDay } from "@/content/plan";
 import { Icon } from "./Icon";
+import { PathView, type PathStop } from "./PathView";
 import { today, useProgress } from "./progress";
 
 const dayDone = (d: PlanDay, isDone: (k: string) => boolean) => d.kind === "lessons" && d.lessons.every((l) => isDone(l.key));
 
+function toStop(d: PlanDay, motif: string): PathStop {
+  return {
+    id: `day-${d.day}`,
+    keys: d.kind === "lessons" ? d.lessons.map((l) => l.key) : [],
+    href: d.kind === "lessons" ? d.lessons[0].href : d.href,
+    n: d.day,
+    title: d.kind === "lessons" ? d.lessons.map((l) => l.title).join(" + ") : d.kind === "review" ? "Review night" : d.title,
+    meta: `Day ${d.day} · ${d.minutes} min`,
+    motif,
+  };
+}
+
 /** The 30 nights as a path, with finished nights filled in from this browser's progress. */
-export function PlanPath({ days }: { days: PlanDay[] }) {
+export function PlanPath({ days, motifs }: { days: PlanDay[]; motifs: Record<number, string> }) {
   const { isDone } = useProgress();
   const next = days.find((d) => d.kind === "lessons" && !dayDone(d, isDone));
   const nextLesson = next?.kind === "lessons" ? next.lessons.find((l) => !isDone(l.key)) : undefined;
@@ -34,44 +47,7 @@ export function PlanPath({ days }: { days: PlanDay[] }) {
       {weeks.map((week, w) => (
         <section key={w} className="plan-week">
           <h2 className="section-title">{w < 4 ? `Week ${w + 1}` : "The last two nights"}</h2>
-          <ol className="track-path">
-            {week.map((d) => {
-              const done = dayDone(d, isDone);
-              const isNext = d === next;
-              return (
-                <li key={d.day} id={`day-${d.day}`} className={`${done ? "done" : ""} ${isNext ? "next" : ""}`}>
-                  <span className="stop" aria-hidden>
-                    {done ? <Icon name="check" size={14} /> : d.day}
-                  </span>
-                  <div className="stop-body">
-                    <span className="stop-meta">
-                      Day {d.day} · {d.kind === "lessons" ? d.levelName : d.title} · {d.minutes} min
-                      {isNext ? " · tonight" : ""}
-                    </span>
-                    {d.kind === "lessons" ? (
-                      <ul className="plan-lessons">
-                        {d.lessons.map((l) => (
-                          <li key={l.key}>
-                            <Link href={l.href} className={isDone(l.key) ? "is-done" : undefined}>
-                              {l.title}
-                            </Link>
-                            <span className="muted"> · {l.minutes} min</span>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <>
-                        <Link href={d.href} className="stop-title">
-                          {d.kind === "review" ? "Open tonight's review" : "Choose your next course"}
-                        </Link>
-                        <span className="stop-summary">{d.text}</span>
-                      </>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+          <PathView variant="sky" label={w < 4 ? `Week ${w + 1}` : "The last two nights"} nextLabel="tonight" nextId={next ? `day-${next.day}` : null} stops={week.map((d) => toStop(d, motifs[d.day]))} />
         </section>
       ))}
     </>

@@ -16,6 +16,12 @@ import { Tonight } from "@/components/Tonight";
 import { TrackGrid } from "@/components/TrackGrid";
 import { tracks } from "@/content/tracks";
 import { Faq } from "@/components/Faq";
+import { ArtTiles } from "@/components/ArtTiles";
+import { MotifSvg } from "@/components/cardArt";
+import { pickMotif } from "@/components/cardArt/pick";
+import { PathView, type PathStop } from "@/components/PathView";
+import { blogVisuals, everydayVisuals } from "@/content/visuals";
+import { motifForKey } from "@/lib/lessonMotif";
 import { PopularGuides } from "@/components/PopularGuides";
 import { homeFaqs } from "@/content/faq";
 import { courseDetails } from "@/lib/schema";
@@ -27,14 +33,25 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE_NAME, type: "website", locale: "en", title: HOME_TITLE, description: SITE_DESCRIPTION, url: "/" },
 };
 
-const how: { icon: IconName; title: string; text: string }[] = [
-  { icon: "layers", title: "Ten minutes, one idea", text: "Each lesson is a short stack of cards you can finish before you fall asleep." },
-  { icon: "picture", title: "See it, play with it", text: "Drawn and interactive explainers you can poke at until the idea clicks." },
-  { icon: "repeat", title: "Remember it for good", text: "Quick checks come back on a spaced schedule, right before you would forget." },
-  { icon: "book", title: "Go deeper, for free", text: "Each lesson links to the open courses, books and papers it builds on." },
+const how: { icon: IconName; motif: string; title: string; text: string }[] = [
+  { icon: "layers", motif: "stack", title: "Ten minutes, one idea", text: "Each lesson is a short stack of cards you can finish before you fall asleep." },
+  { icon: "picture", motif: "picture", title: "See it, play with it", text: "Drawn and interactive explainers you can poke at until the idea clicks." },
+  { icon: "repeat", motif: "loop", title: "Remember it for good", text: "Quick checks come back on a spaced schedule, right before you would forget." },
+  { icon: "book", motif: "books", title: "Go deeper, for free", text: "Each lesson links to the open courses, books and papers it builds on." },
 ];
 
 const builtOn = ["3Blue1Brown", "fast.ai", "Stanford", "Hugging Face", "Google", "MIT", "Karpathy", "Distill"];
+
+const firstWeek: PathStop[] = plan.slice(0, 7).map((d) => ({
+  id: `night-${d.day}`,
+  keys: d.kind === "lessons" ? d.lessons.map((l) => l.key) : [],
+  href: d.kind === "lessons" ? d.lessons[0].href : d.href,
+  n: d.day,
+  title: d.kind === "lessons" ? d.lessons.map((l) => l.title).join(" + ") : d.title,
+  meta: `Night ${d.day} · ${d.minutes} min`,
+  short: `Night ${d.day} · ${d.minutes} min`,
+  motif: d.kind === "lessons" ? motifForKey(d.lessons[0].key) : d.kind === "review" ? "loop" : "flag",
+}));
 
 export default function Home() {
   return (
@@ -87,15 +104,19 @@ export default function Home() {
         <div className="wrap">
           <ul className="stats">
             <li>
+              <MotifSvg motif="layers" className="ca-motif stat-art" />
               <strong>{totalLessons}</strong> lessons
             </li>
             <li>
+              <MotifSvg motif="target" className="ca-motif stat-art" />
               <strong>{totalQuizzes}</strong> quick checks
             </li>
             <li>
+              <MotifSvg motif="picture" className="ca-motif stat-art" />
               <strong>{totalGraphics}</strong> explainers
             </li>
             <li>
+              <MotifSvg motif="books" className="ca-motif stat-art" />
               <strong>{resources.length}</strong> free sources
             </li>
           </ul>
@@ -132,28 +153,7 @@ export default function Home() {
         <h2 id="first-week" className="section-title">
           Your first week, one night at a time
         </h2>
-        <ol className="first-week">
-          {plan.slice(0, 7).map((d) => (
-            <li key={d.day}>
-              <span className="fw-night">Night {d.day}</span>
-              {d.kind === "lessons" ? (
-                <span className="fw-what">
-                  {d.lessons.map((l, i) => (
-                    <span key={l.key}>
-                      {i > 0 && " + "}
-                      <Link href={l.href}>{l.title}</Link>
-                    </span>
-                  ))}
-                </span>
-              ) : (
-                <span className="fw-what">
-                  <Link href={d.href}>{d.title}</Link>
-                </span>
-              )}
-              <span className="fw-min muted">{d.minutes} min</span>
-            </li>
-          ))}
-        </ol>
+        <div className="home-week"><PathView variant="sky" stops={firstWeek} label="Your first seven nights" nextLabel="tonight" /></div>
         <Link href="/learn-ai-in-30-days" className="text-link" style={{ marginTop: 14, display: "inline-flex" }}>
           Keep going: the free 30-night plan <Icon name="arrow" size={16} />
         </Link>
@@ -174,8 +174,10 @@ export default function Home() {
         <ol className="how-grid">
           {how.map((h, i) => (
             <li key={h.title} className="how">
+              <span className="how-art" aria-hidden>
+                <MotifSvg motif={h.motif} />
+              </span>
               <span className="how-top">
-                <Icon name={h.icon} size={22} />
                 <span className="how-n">{String(i + 1).padStart(2, "0")}</span>
               </span>
               <h3>{h.title}</h3>
@@ -205,16 +207,9 @@ export default function Home() {
       <section className="wrap section">
         <p className="kicker">Everyday AI</p>
         <h2 className="section-title">Use AI for everyday work</h2>
-        <ul className="link-list home-blog">
-          {everydayGuides.slice(0, 6).map((g) => (
-            <li key={g.slug}>
-              <Link href={`/everyday-ai/${g.slug}`}>
-                <span>{g.title}</span>
-                <span className="muted">{g.topic}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ArtTiles
+          items={everydayGuides.slice(0, 4).map((x) => ({ href: `/everyday-ai/${x.slug}`, title: x.title, tag: x.topic, motif: everydayVisuals[x.slug]?.motifs[0] ?? "bulb", seed: `everyday/${x.slug}` }))}
+        />
         <Link href="/everyday-ai" className="text-link" style={{ marginTop: 18, display: "inline-flex" }}>
           All {everydayGuides.length} guides, with free and open-source tools <Icon name="arrow" size={16} />
         </Link>
@@ -223,16 +218,9 @@ export default function Home() {
       <section className="wrap section">
         <p className="kicker">Case studies</p>
         <h2 className="section-title">How real companies use AI</h2>
-        <ul className="link-list home-blog">
-          {caseStudies.slice(0, 4).map((c) => (
-            <li key={c.slug}>
-              <Link href={`/case-studies/${c.slug}`}>
-                <span>{c.title}</span>
-                <span className="muted">{c.sector}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ArtTiles
+          items={caseStudies.slice(0, 4).map((x) => ({ href: `/case-studies/${x.slug}`, title: x.title, tag: x.sector, motif: x.motifs[0], seed: `case/${x.slug}` }))}
+        />
         <Link href="/case-studies" className="text-link" style={{ marginTop: 18, display: "inline-flex" }}>
           All {caseStudies.length} case studies, with sources <Icon name="arrow" size={16} />
         </Link>
@@ -241,16 +229,9 @@ export default function Home() {
       <section className="wrap section">
         <p className="kicker">From the blog</p>
         <h2 className="section-title">Common AI questions, answered simply</h2>
-        <ul className="link-list home-blog">
-          {sortedPosts.slice(0, 4).map((p) => (
-            <li key={p.slug}>
-              <Link href={`/blog/${p.slug}`}>
-                <span>{p.title}</span>
-                <span className="muted">{p.topic}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ArtTiles
+          items={sortedPosts.slice(0, 4).map((x) => ({ href: `/blog/${x.slug}`, title: x.title, tag: x.topic, motif: blogVisuals[x.slug]?.motifs[0] ?? pickMotif(x.title), seed: `blog/${x.slug}` }))}
+        />
         <Link href="/blog" className="text-link" style={{ marginTop: 18, display: "inline-flex" }}>
           All {sortedPosts.length} posts <Icon name="arrow" size={16} />
         </Link>

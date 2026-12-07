@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { Icon } from "./Icon";
+import { PathView } from "./PathView";
 import { useProgress } from "./progress";
 
-export type TrackStep = { key: string; href: string; title: string; summary: string; levelName: string; minutes: number };
+export type TrackStep = { key: string; href: string; title: string; summary: string; levelName: string; minutes: number; motif: string };
 
-/** A track drawn as a path of stops, with finished stops filled in. */
+/** A track drawn as a winding trail of illustrated stops, with finished stops filled in. */
 export function TrackPath({ trackId, steps }: { trackId: string; steps: TrackStep[] }) {
   const { isDone, progress, setTrack } = useProgress();
   const doneCount = steps.filter((s) => isDone(s.key)).length;
@@ -35,26 +36,19 @@ export function TrackPath({ trackId, steps }: { trackId: string; steps: TrackSte
       <p className="muted small">
         {doneCount} of {steps.length} finished
       </p>
-      <ol className="track-path">
-        {steps.map((s, i) => {
-          const done = isDone(s.key);
-          const isNext = s === next;
-          return (
-            <li key={s.key} className={`${done ? "done" : ""} ${isNext ? "next" : ""}`}>
-              <span className="stop" aria-hidden>
-                {done ? <Icon name="check" size={14} /> : i + 1}
-              </span>
-              <Link href={s.href} className="stop-body">
-                <span className="stop-meta">
-                  {s.levelName} · {s.minutes} min{isNext ? " · up next" : ""}
-                </span>
-                <span className="stop-title">{s.title}</span>
-                <span className="stop-summary">{s.summary}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ol>
+      <PathView
+        variant="trail"
+        label="Lessons in this track"
+        stops={steps.map((s, i) => ({
+          id: s.key,
+          keys: [s.key],
+          href: s.href,
+          n: i + 1,
+          title: s.title,
+          meta: `${s.levelName} · ${s.minutes} min`,
+          motif: s.motif,
+        }))}
+      />
     </>
   );
 }
