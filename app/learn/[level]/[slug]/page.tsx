@@ -8,6 +8,8 @@ import { CardArt } from "@/components/cardArt";
 import { pickMotif } from "@/components/cardArt/pick";
 import { CodeRunner } from "@/components/CodeRunner";
 import { CompleteButton } from "@/components/CompleteButton";
+import { ExplainThis } from "@/components/ExplainThis";
+import { cardExplain } from "@/content/explain";
 import { Constellation } from "@/components/Constellation";
 import { Graphic } from "@/components/graphics";
 import { Icon } from "@/components/Icon";
@@ -78,6 +80,10 @@ function renderBlock(b: Block, i: number, ctx: Ctx) {
           {b.body.map((s, j) => (
             <p key={j}>{t(s)}</p>
           ))}
+          {(() => {
+            const ex = cardExplain(ctx.levelId, ctx.slug, b.title);
+            return ex ? <ExplainThis title={stripEmoji(b.title)} simple={ex[0]} example={ex[1]} /> : null;
+          })()}
         </article>
       );
     case "figure":

@@ -8,6 +8,16 @@ export type Release = {
 
 export const releases: Release[] = [
   {
+    date: "2026-12-08",
+    title: "Explain this, real-company case studies and a live AI demo",
+    notes: [
+      "Every lesson card and glossary word now has a ✦ Explain this button with a plainer version and an everyday example, written by hand.",
+      "New case studies on how Netflix, Formula 1, Spotify, Google Maps, Duolingo, an NHS eye hospital, Waymo and Amazon use AI, with every claim linked to a source.",
+      "Draw a digit and watch a small neural network read it, live in your browser, in the new digit reader demo.",
+    ],
+    lessons: [],
+  },
+  {
     date: "2026-12-07",
     title: "Six new guides and side-by-side comparisons",
     notes: [

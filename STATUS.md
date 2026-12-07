@@ -1,5 +1,20 @@
 # Status
 
+## Explain buttons, case studies, demo, home preview (2026-12-07, branch claude/project-thread-q9elsj)
+
+**Goal:** adopt 3 ideas from the LearnML review: ✦ Explain this (pre-written, no live AI), real-company case studies (cited), a tiny in-browser AI demo loaded only on its own page. Plus a home "what to expect" preview.
+
+**Decisions (owner, 2026-12-07):** home preview = A, drawn HTML/CSS phone loop (no video, both themes, reduced-motion safe). Case study layout = D, article with 4 fact tiles first, then problem, systems, timeline, results, limits, sources.
+
+**Built (build + type check pass, screenshots in project files ai-in-bed-previews/explain-cases/):**
+- Explain this: components/ExplainThis.tsx (sheet portalled to body, since an ancestor breaks position:fixed); content/explain*.ts covers all 173 cards; content/explain-terms.ts all 73 terms (lesson glossary sheets + term pages). @types/react-dom added for createPortal.
+- Home: components/HomePreview.tsx (CSS keyframes, 15 s loop) + 4 case studies section. Home HTML 111 KB -> 124 KB.
+- Case studies: content/case-studies.ts (8, [n] citations checked at build by lib/case-studies.ts), /case-studies hub + pages + OG images, sitemap, search, llms.txt, footer, Everyday AI link.
+- Demo: /demos/digit-reader, components/DigitReader.tsx, model public/models/digits-mlp.bin (784-128-64-10 MLP, int8, 110.8 KB, 98.5% MNIST test), trained by scripts/train-digits.py.
+
+**Needs owner:** review and merge the PR; GSC Request indexing for /case-studies and /demos/digit-reader after deploy.
+
+**Open to-dos:** case studies read in ~3 min; can lengthen toward 5 min. More demos later (same lazy pattern).
 ## Night theme: Candlelight -> Midnight Ink (2026-12-07, branch claude/project-thread-r4boox)
 
 **Goal:** replace the brown night theme with dark blue; morning theme unchanged.

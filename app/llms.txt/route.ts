@@ -2,6 +2,7 @@ import { levels, totalLessons } from "@/content";
 import { sortedPosts } from "@/content/blog";
 import { comparisons, vsLabel } from "@/content/compare";
 import { everydayGuides } from "@/content/everyday";
+import { caseStudies } from "@/content/case-studies";
 import { glossary } from "@/content/glossary";
 import { resources } from "@/content/resources";
 import { resourceGuides } from "@/content/resource-guides";
@@ -49,6 +50,8 @@ export function GET() {
     "## Everyday AI: the best tools for each job, free and open-source first",
     `- [Everyday AI guides](${absoluteUrl("/everyday-ai")}): practical guides to using AI for everyday work, with a free and open-source pick for each job.`,
     ...everydayGuides.map((g) => `- [${g.title}](${absoluteUrl(`/everyday-ai/${g.slug}.md`)}): ${g.answer}`),
+    `- [Case studies](${absoluteUrl("/case-studies")}): short, cited reads on how real companies use AI.`,
+    ...caseStudies.map((c) => `- [${c.title}](${absoluteUrl(`/case-studies/${c.slug}`)}): ${c.answer.replace(/\[\d+\]/g, "")}`),
     "",
     "## AI glossary: what each term means",
     ...[...glossary]
