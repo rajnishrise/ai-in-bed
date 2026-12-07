@@ -4,14 +4,29 @@
 
 **Goal:** pick the 2 best uses of the Treg data connector (SEO/SERP, keywords, backlinks, AI-answer checks, image gen) to improve the site; keep crawler/agent files current.
 
-**Found:** sitemap, robots (15 AI crawlers named), llms.txt, llms-full.txt, per-page .md, RSS, IndexNow key all exist. Gaps: llms-full had no Compare pages; llms.txt didn't link About/editorial, RSS or sitemap. Case studies (PR #19) not in llms files yet.
+**Found:** sitemap, robots (15 AI crawlers named), llms.txt, llms-full.txt, per-page .md, RSS, IndexNow key all exist. Gaps: llms-full had no Compare pages; llms.txt didn't link About/editorial, RSS or sitemap. PR #19 put case studies in llms.txt only.
 
-**Done in this branch:** Compare pages in llms-full.txt (compareMarkdown in content/compare.ts); llms.txt Optional links About/editorial, RSS, sitemap. Build passes.
+**Done in this branch:** Compare pages in llms-full.txt (compareMarkdown in content/compare.ts); case studies in llms-full.txt (caseMarkdown, with numbered sources); llms.txt gets its own Case studies heading + Interactive demos; Optional links About/editorial, RSS, sitemap. Build passes.
 
 **Treg:** prepaid balance $1.00 (2026-12-07). Plan sent to owner; no paid calls at scale until OK.
 
 **Needs owner:** merge PR; pick/OK the Treg plan.
 
+## Explain buttons, case studies, demo, home preview (2026-12-07, branch claude/project-thread-q9elsj)
+
+**Goal:** adopt 3 ideas from the LearnML review: ✦ Explain this (pre-written, no live AI), real-company case studies (cited), a tiny in-browser AI demo loaded only on its own page. Plus a home "what to expect" preview.
+
+**Decisions (owner, 2026-12-07):** home preview = A, drawn HTML/CSS phone loop (no video, both themes, reduced-motion safe). Case study layout = D, article with 4 fact tiles first, then problem, systems, timeline, results, limits, sources.
+
+**Built (build + type check pass, screenshots in project files ai-in-bed-previews/explain-cases/):**
+- Explain this: components/ExplainThis.tsx (sheet portalled to body, since an ancestor breaks position:fixed); content/explain*.ts covers all 173 cards; content/explain-terms.ts all 73 terms (lesson glossary sheets + term pages). @types/react-dom added for createPortal.
+- Home: components/HomePreview.tsx (CSS keyframes, 15 s loop) + 4 case studies section. Home HTML 111 KB -> 124 KB.
+- Case studies: content/case-studies.ts (8, [n] citations checked at build by lib/case-studies.ts), /case-studies hub + pages + OG images, sitemap, search, llms.txt, footer, Everyday AI link.
+- Demo: /demos/digit-reader, components/DigitReader.tsx, model public/models/digits-mlp.bin (784-128-64-10 MLP, int8, 110.8 KB, 98.5% MNIST test), trained by scripts/train-digits.py.
+
+**Needs owner:** review and merge the PR; GSC Request indexing for /case-studies and /demos/digit-reader after deploy.
+
+**Open to-dos:** case studies read in ~3 min; can lengthen toward 5 min. More demos later (same lazy pattern).
 ## Night theme: Candlelight -> Midnight Ink (2026-12-07, branch claude/project-thread-r4boox)
 
 **Goal:** replace the brown night theme with dark blue; morning theme unchanged.

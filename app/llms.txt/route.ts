@@ -2,6 +2,7 @@ import { levels, totalLessons } from "@/content";
 import { sortedPosts } from "@/content/blog";
 import { comparisons, vsLabel } from "@/content/compare";
 import { everydayGuides } from "@/content/everyday";
+import { caseStudies } from "@/content/case-studies";
 import { glossary } from "@/content/glossary";
 import { resources } from "@/content/resources";
 import { resourceGuides } from "@/content/resource-guides";
@@ -50,13 +51,20 @@ export function GET() {
     `- [Everyday AI guides](${absoluteUrl("/everyday-ai")}): practical guides to using AI for everyday work, with a free and open-source pick for each job.`,
     ...everydayGuides.map((g) => `- [${g.title}](${absoluteUrl(`/everyday-ai/${g.slug}.md`)}): ${g.answer}`),
     "",
+    "## Case studies: how real companies use AI, with sources",
+    `- [Case studies](${absoluteUrl("/case-studies")}): short, cited reads on how real companies use AI.`,
+    ...caseStudies.map((c) => `- [${c.title}](${absoluteUrl(`/case-studies/${c.slug}`)}): ${c.answer.replace(/\[\d+\]/g, "")}`),
+    "",
+    "## Interactive demos",
+    `- [Draw a digit](${absoluteUrl("/demos/digit-reader")}): draw a number and watch a small neural network read it, running entirely in your browser.`,
+    "",
     "## AI glossary: what each term means",
     ...[...glossary]
       .sort((a, b) => a.term.localeCompare(b.term))
       .map((t) => `- [What is ${termInSentence(t.term)}?](${absoluteUrl(`/glossary/${termSlug(t.term)}`)}): ${t.def}`),
     "",
     "## Optional",
-    `- [Full text](${absoluteUrl("/llms-full.txt")}): every lesson, blog post, comparison, Everyday AI guide and glossary term as one Markdown file.`,
+    `- [Full text](${absoluteUrl("/llms-full.txt")}): every lesson, blog post, comparison, Everyday AI guide, case study and glossary term as one Markdown file.`,
     `- [About and editorial standards](${absoluteUrl("/about#editorial")}): who writes AI in Bed and how lessons are checked and corrected.`,
     `- [Blog RSS feed](${absoluteUrl("/blog/rss.xml")}): new posts as they are published.`,
     `- [Sitemap](${absoluteUrl("/sitemap.xml")}): every page with its last-updated date.`,

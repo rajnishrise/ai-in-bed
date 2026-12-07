@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { glossary } from "@/content/glossary";
 import { termExamples } from "@/content/glossary-examples";
+import { termSimple } from "@/content/explain-terms";
+import { ExplainThis } from "@/components/ExplainThis";
 import { termSeo } from "@/content/glossary-seo";
 import { comparisonsForTerm, vsLabel } from "@/content/compare";
 import { PopularGuides } from "@/components/PopularGuides";
@@ -120,6 +122,7 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
       <section className="term-box" aria-label="Short answer">
         <p className="term-label">Short answer</p>
         <p className="term-answer">{answer}</p>
+        {termSimple[term.term] && <ExplainThis title={term.term} simple={termSimple[term.term]} />}
       </section>
       {example && (
         <section className="term-box term-box-soft" aria-label="Example">

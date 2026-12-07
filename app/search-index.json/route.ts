@@ -2,6 +2,7 @@ import { levels } from "@/content";
 import { postText, posts } from "@/content/blog";
 import { comparisons, vsLabel } from "@/content/compare";
 import { everydayGuides, everydayText } from "@/content/everyday";
+import { caseStudies, caseText } from "@/content/case-studies";
 import { glossary } from "@/content/glossary";
 import { resources } from "@/content/resources";
 import { termSlug } from "@/lib/glossary";
@@ -65,6 +66,16 @@ export function GET() {
       meta: `Everyday AI · ${g.topic}`,
       text: g.card,
       hay: `${g.seoTitle} ${everydayText(g)}`.toLowerCase(),
+    });
+  }
+  for (const c of caseStudies) {
+    items.push({
+      kind: "Guide",
+      title: c.title,
+      href: `/case-studies/${c.slug}`,
+      meta: `Case study · ${c.sector}`,
+      text: c.card,
+      hay: `${c.seoTitle} ${caseText(c)}`.toLowerCase(),
     });
   }
   for (const r of resources) {

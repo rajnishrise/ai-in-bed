@@ -150,7 +150,8 @@ export default function EverydayIndex() {
           Want to know how these tools actually work? Start the free{" "}
           <Link href="/learn/beginner/everyday-ai">lesson on everyday AI</Link>, follow the{" "}
           <Link href="/tracks/ai-for-everyone">AI for everyone</Link> track, or read{" "}
-          <Link href="/blog/prompt-engineering-for-beginners">how to write better prompts</Link>.
+          <Link href="/blog/prompt-engineering-for-beginners">how to write better prompts</Link>. Curious how big companies
+          use AI? Read the <Link href="/case-studies">case studies</Link>.
         </p>
       </div>
     </div>

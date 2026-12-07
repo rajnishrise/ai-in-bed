@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { sortedPosts } from "@/content/blog";
 import { everydayGuides } from "@/content/everyday";
+import { caseStudies } from "@/content/case-studies";
 import { lessonRefs, levels, totalGraphics, totalLessons, totalQuizzes } from "@/content";
 import { resources } from "@/content/resources";
 import { Icon, type IconName } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { LevelMeter } from "@/components/LevelMeter";
 import { HeroMoon } from "@/components/HeroMoon";
+import { HomePreview } from "@/components/HomePreview";
 import { MoonPhase } from "@/components/MoonPhase";
 import { Tonight } from "@/components/Tonight";
 import { TrackGrid } from "@/components/TrackGrid";
@@ -99,6 +101,8 @@ export default function Home() {
         </div>
       </section>
 
+      <HomePreview />
+
       <div className="wrap section">
         <Tonight lessons={lessonRefs} tracks={tracks.map(({ id, name, steps }) => ({ id, name, steps }))} />
       </div>
@@ -180,6 +184,24 @@ export default function Home() {
         </ul>
         <Link href="/everyday-ai" className="text-link" style={{ marginTop: 18, display: "inline-flex" }}>
           All {everydayGuides.length} guides, with free and open-source tools <Icon name="arrow" size={16} />
+        </Link>
+      </section>
+
+      <section className="wrap section">
+        <p className="kicker">Case studies</p>
+        <h2 className="section-title">How real companies use AI</h2>
+        <ul className="link-list home-blog">
+          {caseStudies.slice(0, 4).map((c) => (
+            <li key={c.slug}>
+              <Link href={`/case-studies/${c.slug}`}>
+                <span>{c.title}</span>
+                <span className="muted">{c.sector}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link href="/case-studies" className="text-link" style={{ marginTop: 18, display: "inline-flex" }}>
+          All {caseStudies.length} case studies, with sources <Icon name="arrow" size={16} />
         </Link>
       </section>
 
