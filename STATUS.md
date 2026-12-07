@@ -1,5 +1,15 @@
 # Status
 
+## Night theme: Candlelight -> Midnight Ink (2026-12-07, branch claude/project-thread-r4boox)
+
+**Goal:** replace the brown night theme with dark blue; morning theme unchanged.
+
+**Decision:** owner picked Midnight Ink (navy #0b1426, moon-silver ink, pale gold #e9c77b accent) over Starfield and Deep Ocean on 2026-12-07; keeps the calm bedtime feel and best button contrast. Mock-ups in project files ai-in-bed-previews/night-blue/.
+
+**Done:** night tokens at top of app/globals.css; gradient headline, Next-up card and hero stars no longer hard-code candle colours; browser bar colour, manifest, favicon, app icons, OG images and level-complete share card moved to navy + gold. WCAG AA: ink 12.7:1, muted 6.7:1, accent 8.8:1, button text 11.3:1. Build passes.
+
+**Needs owner:** merge PR. Installed PWA icons may take a day to refresh.
+
 ## Impressions drop + next enhancements (2026-12-07, branch claude/project-thread-92bu3d)
 
 **Goal:** explain the 2-day drop in Google web impressions, then ship the next AEO/SEO/blog/security round.

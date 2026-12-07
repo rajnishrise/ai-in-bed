@@ -1,43 +1,44 @@
 /* ---------- Theme tokens ----------
- * Night is "Candlelight": the room after the big light goes off. Espresso
- * browns, cream ink, one warm candle glow. Morning is "Bedside book": warm
- * paper with fountain-pen blue ink.
+ * Night is "Midnight Ink": deep navy sky, moon-silver ink, one pale gold
+ * moonlight accent. Morning is "Bedside book": warm paper with fountain-pen
+ * blue ink.
  */
 :root,
 :root[data-theme="night"] {
   --font-display: var(--font-fraunces);
   --font-reading: var(--font-figtree);
   --font-body: var(--font-figtree);
-  --bg: #140d0b;
-  --bg-2: #1b1210;
-  --surface: #211613;
-  --surface-2: #2b1d18;
-  --line: #36261f;
-  --line-strong: #4a342a;
-  --ink: #f7ead8;
-  --muted: #bba48f;
-  --gold: #f4b46a; /* candle */
-  --ember: #ea8466;
-  --c1: #f09a7a; /* ember */
-  --c2: #f4c27a; /* candle */
-  --c3: #c6cf8e; /* olive sage */
-  --c4: #eba3ae; /* rose */
-  --on-solid: #1a0f0b;
+  --bg: #0b1426;
+  --bg-2: #0e192e;
+  --surface: #121f38;
+  --surface-2: #1a2a47;
+  --line: #22324f;
+  --line-strong: #314566;
+  --ink: #eef1f7;
+  --muted: #a6b2c8;
+  --gold: #e9c77b; /* moonlight gold */
+  --ember: #9db4e6; /* moonlit blue */
+  --c1: #9db4ff; /* periwinkle */
+  --c2: #e9c77b; /* gold */
+  --c3: #8fd3b4; /* sage mint */
+  --c4: #eba7c3; /* rose */
+  --on-solid: #0b1426;
   --soft: 18%;
-  --ok: #c6cf8e;
-  --bad: #f08a9b;
-  --reading-ink: #efe1cd;
-  --grain: 0.06;
-  --solid: linear-gradient(135deg, #ffcf8a, #f4a35c 55%, #ea8466);
-  --solid-glow: 0 10px 30px -8px rgba(244, 150, 80, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  --edge: linear-gradient(160deg, rgba(244, 180, 106, 0.45), rgba(244, 180, 106, 0.06) 35%, rgba(240, 154, 122, 0.05) 70%, rgba(240, 154, 122, 0.25));
-  --card-fill: linear-gradient(180deg, #241815, #211613);
-  --lamp: radial-gradient(55% 60% at 82% 8%, rgba(244, 150, 80, 0.22), transparent 70%),
-    radial-gradient(35% 40% at 6% 100%, rgba(235, 120, 110, 0.1), transparent 70%);
-  --glow: radial-gradient(60% 55% at 78% 0%, rgba(244, 150, 80, 0.14), transparent 70%),
-    radial-gradient(40% 40% at 10% 100%, rgba(235, 120, 110, 0.07), transparent 70%);
-  --shadow: 0 1px 0 rgba(255, 220, 180, 0.05) inset, 0 30px 60px -30px rgba(0, 0, 0, 0.8);
-  --lift: 0 30px 60px -30px rgba(244, 150, 80, 0.4);
+  --ok: #8fd3b4;
+  --bad: #f2939f;
+  --reading-ink: #e2e7f0;
+  --grain: 0.05;
+  --hi: #fbe7b4; /* highlight start for gradient text */
+  --solid: linear-gradient(135deg, #fbe7b4, #e9c77b 55%, #d4a95c);
+  --solid-glow: 0 10px 30px -8px rgba(233, 199, 123, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  --edge: linear-gradient(160deg, rgba(233, 199, 123, 0.4), rgba(233, 199, 123, 0.05) 35%, rgba(157, 180, 230, 0.05) 70%, rgba(157, 180, 230, 0.28));
+  --card-fill: linear-gradient(180deg, #14223d, #121f38);
+  --lamp: radial-gradient(55% 60% at 82% 8%, rgba(233, 199, 123, 0.16), transparent 70%),
+    radial-gradient(35% 40% at 6% 100%, rgba(110, 140, 220, 0.14), transparent 70%);
+  --glow: radial-gradient(60% 55% at 78% 0%, rgba(233, 199, 123, 0.1), transparent 70%),
+    radial-gradient(40% 40% at 10% 100%, rgba(110, 140, 220, 0.1), transparent 70%);
+  --shadow: 0 1px 0 rgba(200, 215, 255, 0.05) inset, 0 30px 60px -30px rgba(0, 0, 0, 0.85);
+  --lift: 0 30px 60px -30px rgba(233, 199, 123, 0.3);
   color-scheme: dark;
 }
 
@@ -2743,8 +2744,8 @@ strong {
   border-radius: 24px;
   overflow: hidden;
   text-decoration: none;
-  color: #17130c;
-  background: linear-gradient(135deg, #f1dcb4 0%, var(--c2) 48%, #c9a46a 100%);
+  color: #0b1426;
+  background: linear-gradient(135deg, #f6e3b4 0%, var(--c2) 50%, #c9a464 100%);
   box-shadow: 0 18px 50px -18px color-mix(in srgb, var(--c2) 70%, transparent), 0 0 0 1px color-mix(in srgb, #fff 18%, transparent) inset;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   animation: next-up-in 0.6s ease both;
@@ -2765,7 +2766,7 @@ strong {
 .next-up-go {
   position: relative; flex: none; display: grid; place-items: center;
   width: 54px; height: 54px; border-radius: 50%;
-  background: #17130c; color: #f1dcb4;
+  background: #0b1426; color: #f6e3b4;
   animation: next-up-nudge 2.4s ease-in-out 1s infinite;
 }
 :root[data-theme="morning"] .next-up-go { background: #fffaf0; color: #7a5214; }
@@ -3220,7 +3221,7 @@ strong {
 }
 
 /* =====================================================================
- * Design refresh (Nov 2026): Candlelight nights, bedside-book mornings.
+ * Design refresh (Nov 2026): Midnight Ink nights (Dec 2026, was Candlelight), bedside-book mornings.
  * Everything below reads from the theme tokens at the top of the file.
  * ===================================================================== */
 
@@ -3241,7 +3242,7 @@ h1 em,
 h2 em {
   font-weight: 300;
   color: transparent;
-  background: linear-gradient(100deg, #ffd59a 0%, var(--gold) 45%, var(--ember) 100%);
+  background: linear-gradient(100deg, var(--hi) 0%, var(--gold) 45%, var(--ember) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   padding-right: 0.06em;
@@ -3370,12 +3371,12 @@ html[data-warm="on"][data-theme="morning"] body::before {
   z-index: -1;
   pointer-events: none;
   opacity: 0.75;
-  background-image: radial-gradient(1px 1px at 20px 30px, #fff6e6, transparent),
-    radial-gradient(1px 1px at 140px 80px, rgba(255, 240, 220, 0.8), transparent),
-    radial-gradient(1.5px 1.5px at 90px 160px, #fff6e6, transparent),
-    radial-gradient(1px 1px at 220px 120px, rgba(255, 240, 220, 0.6), transparent),
-    radial-gradient(1px 1px at 260px 20px, rgba(255, 240, 220, 0.7), transparent),
-    radial-gradient(1.2px 1.2px at 180px 230px, rgba(255, 210, 160, 0.9), transparent);
+  background-image: radial-gradient(1px 1px at 20px 30px, #f2f5ff, transparent),
+    radial-gradient(1px 1px at 140px 80px, rgba(225, 232, 255, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 90px 160px, #f2f5ff, transparent),
+    radial-gradient(1px 1px at 220px 120px, rgba(225, 232, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 260px 20px, rgba(225, 232, 255, 0.7), transparent),
+    radial-gradient(1.2px 1.2px at 180px 230px, rgba(220, 228, 255, 0.9), transparent);
   background-size: 300px 260px;
   -webkit-mask-image: linear-gradient(#000 40%, transparent);
   mask-image: linear-gradient(#000 40%, transparent);
