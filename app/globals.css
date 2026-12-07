@@ -4537,3 +4537,15 @@ html[data-warm="on"][data-theme="morning"] body::before {
   .at-title { font-size: 0.92rem; }
   .how-art { max-height: 96px; }
 }
+
+.art-tiles-compact .art-tiles { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.art-tiles-compact .art-tile { padding: 12px; gap: 4px; }
+.art-tiles-compact .art-tile .art-thumb { height: 84px; padding: 10px; }
+.art-tiles-compact .art-tile .art-thumb .ca-motif { width: 60px; height: 60px; }
+.art-tiles-compact .at-title { font-size: 0.94rem; }
+@media (max-width: 560px) {
+  .art-tiles-compact .art-tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .art-tiles-compact .art-tile .art-thumb { height: 72px; }
+  .art-tiles-compact .art-tile .art-thumb .ca-motif { width: 50px; height: 50px; }
+  .art-tiles-compact .at-title { font-size: 0.88rem; }
+}
