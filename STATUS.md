@@ -14,6 +14,8 @@
 
 **Same-page links (2026-12-07):** tapping the logo, a nav link or a tab for the page you're on now glides to the top (components/SameLinkToTop.tsx, one document click listener in the layout; skips # links, new-tab and modifier clicks). Checked 7 nav links desktop + 5 tabs phone + footer logo.
 
+**Popular section (2026-12-07):** home "Popular lessons and guides" is 12 picture cards (PopularGuides `pictures` prop; other pages keep the text list). Home HTML now ~227 KB raw.
+
 **Known small issue:** lesson page has a tiny load shift (CLS 0.04) on the first slide in swipe mode.
 
 ## Treg plan + crawler files (2026-12-07, branch claude/project-thread-fo7xde)

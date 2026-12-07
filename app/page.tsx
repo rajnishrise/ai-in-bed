@@ -239,7 +239,7 @@ export default function Home() {
 
       <section className="wrap section">
         <p className="kicker">Most read</p>
-        <PopularGuides title="Popular lessons and guides" />
+        <PopularGuides title="Popular lessons and guides" pictures limit={12} />
       </section>
 
       <section className="wrap section">
