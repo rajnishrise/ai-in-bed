@@ -4306,3 +4306,29 @@ html[data-warm="on"][data-theme="morning"] body::before {
 .case-sources ol { padding-left: 22px; }
 .case-sources li { margin-bottom: 8px; scroll-margin-top: 90px; }
 .case-sources li:target { background: color-mix(in srgb, var(--gold) 12%, transparent); border-radius: 6px; }
+
+/* ---------- Digit reader demo ---------- */
+.digit-lab { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; margin: 24px 0; }
+@media (max-width: 720px) { .digit-lab { grid-template-columns: 1fr; justify-items: center; } .digit-side { width: 100%; } }
+.digit-pad-wrap { position: relative; }
+.digit-pad {
+  display: block; width: min(300px, 80vw); aspect-ratio: 1; border-radius: 22px;
+  background: #0d0a09; border: 1px solid var(--line-strong); box-shadow: var(--shadow);
+  touch-action: none; cursor: crosshair;
+}
+.digit-hint { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #8c7a6a; pointer-events: none; font-size: 0.95rem; }
+.digit-clear { margin-top: 12px; width: 100%; justify-content: center; }
+.digit-guess { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.digit-guess .term-label { flex-basis: 100%; margin: 0; }
+.digit-guess strong { font-family: var(--font-display), Georgia, serif; font-weight: 400; font-size: 4rem; line-height: 1; color: var(--gold); }
+.digit-bars { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 5px; }
+.digit-bars li { display: grid; grid-template-columns: 1.2em 1fr; gap: 10px; align-items: center; font-variant-numeric: tabular-nums; color: var(--muted); }
+.digit-bars li.on { color: var(--ink); font-weight: 600; }
+.digit-bars i { display: block; height: 10px; border-radius: 6px; background: var(--surface-2); position: relative; overflow: hidden; }
+.digit-bars i::after { content: ""; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--p)); background: var(--gold); border-radius: 6px; transition: transform 0.15s ease; }
+.digit-insides { display: flex; gap: 22px; margin-top: 22px; flex-wrap: wrap; }
+.digit-insides figure { margin: 0; }
+.digit-insides figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+.digit-seen { width: 112px; height: 112px; image-rendering: pixelated; background: #0d0a09; border-radius: 10px; border: 1px solid var(--line-strong); display: block; }
+.digit-neurons { display: grid; grid-template-columns: repeat(8, 12px); gap: 2px; padding: 6px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); }
+.digit-neurons i { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); opacity: calc(0.1 + var(--a) * 0.9); transition: opacity 0.15s ease; }
