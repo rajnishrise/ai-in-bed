@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { glossary } from "@/content/glossary";
+import { starterTerms } from "@/content/glossary-examples";
 import { JsonLd } from "@/components/JsonLd";
 import { PopularGuides } from "@/components/PopularGuides";
 import { termSlug } from "@/lib/glossary";
@@ -43,6 +44,21 @@ export default function GlossaryPage() {
       <p className="kicker">Glossary</p>
       <h1>Every bit of jargon, in plain English</h1>
       <p className="lead">The terms used across the lessons. Tap a term for an example and the lessons that teach it. In a lesson, tap an underlined word to see its definition.</p>
+      <section className="starter-terms" aria-labelledby="starter-terms">
+        <h2 id="starter-terms" className="section-title">
+          New to AI? Start with these 15 terms
+        </h2>
+        <ol>
+          {starterTerms.map((t) => (
+            <li key={t}>
+              <Link href={`/glossary/${termSlug(t)}`}>{t}</Link>
+            </li>
+          ))}
+        </ol>
+        <Link href="/glossary/cheat-sheet" className="text-link">
+          Printable AI terms cheat sheet (save as PDF)
+        </Link>
+      </section>
       <nav className="alpha" aria-label="Jump to letter">
         {letters.map((l) => (
           <a key={l} href={`#letter-${l}`}>

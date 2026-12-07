@@ -88,7 +88,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    { url: absoluteUrl("/glossary"), lastModified: d(contentDates.glossary), changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/glossary"), lastModified: d("2026-12-07"), changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/glossary/cheat-sheet"), lastModified: d("2026-12-07"), changeFrequency: "monthly", priority: 0.5 },
     ...glossary.map((t) => ({
       url: absoluteUrl(`/glossary/${termSlug(t.term)}`),
       lastModified: d(termModified(t.term)),

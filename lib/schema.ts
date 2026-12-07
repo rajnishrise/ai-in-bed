@@ -28,15 +28,20 @@ export const website = {
   description: SITE_DESCRIPTION,
   inLanguage: "en",
   publisher: { "@id": absoluteUrl("/#organization") },
+  license: "https://creativecommons.org/licenses/by/4.0/",
 };
 
 export const publisher = { "@id": absoluteUrl("/#organization") };
+
+/** Lessons and other written content are CC BY 4.0 (see LICENSE-CONTENT); code is MIT. */
+export const CONTENT_LICENSE = "https://creativecommons.org/licenses/by/4.0/";
 
 /** The fields Google's Course rich result asks for: free offer, online, self-paced. */
 export function courseDetails(minutes: number, schedule?: { nights: number; minutesPerNight: number }) {
   return {
     provider: publisher,
     isAccessibleForFree: true,
+    license: CONTENT_LICENSE,
     inLanguage: "en",
     offers: [{ "@type": "Offer", category: "Free", price: 0, priceCurrency: "USD" }],
     hasCourseInstance: [
@@ -81,7 +86,7 @@ export const contentDates = {
   tracks: "2026-10-16",
   library: "2026-10-06",
   libraryGuides: "2026-11-18",
-  freeCourses: "2026-10-26",
+  freeCourses: "2026-12-07",
   certificates: "2026-10-26",
   plan: "2026-10-26",
   contribute: "2026-10-16",

@@ -521,3 +521,24 @@ export const caseText = (c: CaseStudy) =>
   [c.answer, ...c.problem, ...c.systems.map((s) => `${s.name} ${s.text}`), ...c.timeline.map((t) => t.text), ...c.results, ...c.limits].join(" ");
 
 export const caseMinutes = (c: CaseStudy) => Math.max(3, Math.round(caseText(c).split(/\s+/).length / 130));
+
+/** One case study as Markdown with its numbered sources, for llms-full.txt. */
+export const caseMarkdown = (c: CaseStudy, url: string) =>
+  [
+    `## ${c.title}`,
+    `Source: ${url}`,
+    c.answer,
+    c.facts.map((f) => `- **${f.value}** ${f.label} [${f.src}]`).join("\n"),
+    "### The problem",
+    ...c.problem,
+    "### How the AI works",
+    c.systems.map((s) => `- **${s.name}:** ${s.text}`).join("\n"),
+    "### Timeline",
+    c.timeline.map((t) => `- ${t.when}: ${t.text}${t.text.includes(`[${t.src}]`) ? "" : ` [${t.src}]`}`).join("\n"),
+    "### Results",
+    c.results.map((r) => `- ${r}`).join("\n"),
+    "### Limits",
+    c.limits.map((r) => `- ${r}`).join("\n"),
+    "### Sources",
+    c.sources.map((s, i) => `${i + 1}. [${s.title}](${s.url}), ${s.by}, ${s.date}`).join("\n"),
+  ].join("\n\n");

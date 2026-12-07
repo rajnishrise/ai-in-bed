@@ -1,4 +1,6 @@
 import { sortedPosts } from "@/content/blog";
+import { caseStudies, caseMarkdown } from "@/content/case-studies";
+import { comparisons, compareMarkdown } from "@/content/compare";
 import { everydayGuides } from "@/content/everyday";
 import { glossary } from "@/content/glossary";
 import { postMarkdown } from "@/lib/blog";
@@ -9,7 +11,7 @@ import { allLessonsMarkdown } from "@/lib/markdown";
 
 export const dynamic = "force-static";
 
-/** Every lesson as one Markdown file, for AI assistants that read llms-full.txt. */
+/** Every lesson, blog post, comparison, guide, case study and glossary term as one Markdown file, for AI assistants that read llms-full.txt. */
 export function GET() {
   const body = [
     `# ${SITE_NAME}: the full free AI course`,
@@ -18,8 +20,12 @@ export function GET() {
     allLessonsMarkdown(),
     "---\n\n# Blog: common AI questions, answered",
     sortedPosts.map(postMarkdown).join("\n\n---\n\n"),
+    "---\n\n# Compare: commonly confused AI ideas, side by side",
+    comparisons.map((c) => compareMarkdown(c, absoluteUrl(`/compare/${c.slug}`))).join("\n\n---\n\n"),
     "---\n\n# Everyday AI: the best tools for each job",
     everydayGuides.map(guideMarkdown).join("\n\n---\n\n"),
+    "---\n\n# Case studies: how real companies use AI, with sources",
+    caseStudies.map((c) => caseMarkdown(c, absoluteUrl(`/case-studies/${c.slug}`))).join("\n\n---\n\n"),
     "---\n\n## AI glossary",
     [...glossary]
       .sort((a, b) => a.term.localeCompare(b.term))

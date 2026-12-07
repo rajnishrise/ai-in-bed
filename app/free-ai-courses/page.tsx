@@ -21,13 +21,15 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE_NAME, type: "article", locale: "en", title, description, url: "/free-ai-courses" },
 };
 
-type Pick = { for: string; title: string; href: string; by: string; why: string; ours?: boolean };
+type Glance = { coding: string; cert: string; signup: string };
+type Pick = { for: string; title: string; href: string; by: string; why: string; ours?: boolean; glance: Glance };
 
 const byTitle = (t: string) => resources.find((r) => r.title === t)!;
-const ext = (t: string, forWho: string, why: string): Pick => {
+const ext = (t: string, forWho: string, why: string, glance: Glance): Pick => {
   const r = byTitle(t);
-  return { for: forWho, title: r.title, href: r.url, by: r.by, why };
+  return { for: forWho, title: r.title, href: r.url, by: r.by, why, glance };
 };
+const none: Glance = { coding: "No", cert: "No", signup: "No" };
 
 const picks: Pick[] = [
   {
@@ -37,8 +39,9 @@ const picks: Pick[] = [
     by: SITE_NAME,
     why: "Ten-minute lessons on a phone, with pictures, quick quizzes and spaced review. No sign-up.",
     ours: true,
+    glance: none,
   },
-  ext("Elements of AI", "Beginners who want a certificate", "A longer, gentle course from the University of Helsinki with a free certificate."),
+  ext("Elements of AI", "Beginners who want a certificate", "A longer, gentle course from the University of Helsinki with a free certificate.", { coding: "No", cert: "Yes, free", signup: "For exercises" }),
   {
     for: "Using AI at work",
     title: "AI in Bed: AI at work track",
@@ -46,12 +49,13 @@ const picks: Pick[] = [
     by: SITE_NAME,
     why: "Picking the right tasks, prompting well, checking output and knowing the limits.",
     ours: true,
+    glance: none,
   },
-  ext("Machine Learning Crash Course", "Your first hands-on machine learning", "Google's practical course with interactive exercises. Openly licensed."),
-  ext("Practical Deep Learning for Coders", "Coders who want to build models", "fast.ai's top-down course: you train real models from the first lesson."),
-  ext("Neural Networks video series", "Visual intuition", "3Blue1Brown's animations make neural networks and transformers click."),
-  ext("Neural Networks: Zero to Hero", "Understanding LLMs from scratch", "Andrej Karpathy builds backpropagation, then a GPT, in plain Python."),
-  ext("Hugging Face LLM Course", "Building with LLMs", "Transformers, tokenisers, fine-tuning and LLM apps with open tools."),
+  ext("Machine Learning Crash Course", "Your first hands-on machine learning", "Google's practical course with interactive exercises. Openly licensed.", { coding: "Some Python", cert: "No", signup: "No" }),
+  ext("Practical Deep Learning for Coders", "Coders who want to build models", "fast.ai's top-down course: you train real models from the first lesson.", { coding: "Python", cert: "No", signup: "No" }),
+  ext("Neural Networks video series", "Visual intuition", "3Blue1Brown's animations make neural networks and transformers click.", none),
+  ext("Neural Networks: Zero to Hero", "Understanding LLMs from scratch", "Andrej Karpathy builds backpropagation, then a GPT, in plain Python.", { coding: "Python", cert: "No", signup: "No" }),
+  ext("Hugging Face LLM Course", "Building with LLMs", "Transformers, tokenisers, fine-tuning and LLM apps with open tools.", { coding: "Python", cert: "See course site", signup: "For quizzes" }),
 ];
 
 const LEVELS: Resource["level"][] = ["Beginner", "Intermediate", "Advanced"];
@@ -126,6 +130,39 @@ export default function FreeAiCoursesPage() {
           </li>
         ))}
       </ol>
+
+      <h2 className="section-title" style={{ marginTop: 48 }}>
+        Free AI courses at a glance
+      </h2>
+      <p>
+        Every course here is free to study. The table shows what each one asks of you. Certificate terms were last
+        checked in October 2026 and can change, so confirm on the course site; see{" "}
+        <Link href="/free-ai-courses-with-certificates">free AI courses with certificates</Link> for more.
+      </p>
+      <div className="table-scroll">
+        <table className="compare">
+          <thead>
+            <tr>
+              <th scope="col">Course</th>
+              <th scope="col">Best for</th>
+              <th scope="col">Coding needed</th>
+              <th scope="col">Free certificate</th>
+              <th scope="col">Sign-up</th>
+            </tr>
+          </thead>
+          <tbody>
+            {picks.map((p) => (
+              <tr key={p.title}>
+                <th scope="row">{p.title}</th>
+                <td>{p.for}</td>
+                <td>{p.glance.coding}</td>
+                <td>{p.glance.cert}</td>
+                <td>{p.glance.signup}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <h2 className="section-title" style={{ marginTop: 48 }}>
         A free AI course in ten-minute lessons

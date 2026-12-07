@@ -4,7 +4,7 @@ export const SITE_NAME = "AI in Bed";
 export const SITE_ALT_NAMES = ["AIinBed", "aiinbed", "aiinbed.com"];
 export const SITE_TAGLINE = "Understand AI, one quiet night at a time.";
 export const SITE_DESCRIPTION =
-  "A free AI course in ten-minute lessons, from beginner to advanced. Learn AI online with visual explainers, quizzes and the best open courses from Stanford, Google and fast.ai. No sign-up.";
+  "A free AI course in ten-minute lessons, one a night, from beginner to advanced. Learn AI online with visual explainers, quizzes and the best open courses from Stanford, Google and fast.ai. No sign-up.";
 
 /** The home page's search title: the brand first, so searches for the name find it, then what people type. */
 export const HOME_TITLE = "AI in Bed: Free AI Course in 10-Minute Lessons";

@@ -830,6 +830,51 @@ function Scaling() {
   );
 }
 
+function AgentLoop() {
+  const id = "agent-loop";
+  const box = (t: string, sub: string, x: number, y: number, c: number, w = 104) => (
+    <g key={t + x + y}>
+      <rect x={x} y={y} width={w} height={40} rx={11} className={`f${c}s s${c}`} strokeWidth={1.4} />
+      <text x={x + w / 2} y={y + 18} textAnchor="middle" className="bold t-md">
+        {t}
+      </text>
+      <text x={x + w / 2} y={y + 32} textAnchor="middle" className="t-xs muted">
+        {sub}
+      </text>
+    </g>
+  );
+  const ln = (x1: number, y1: number, x2: number, y2: number) => (
+    <line x1={x1} y1={y1} x2={x2} y2={y2} className="sink" strokeWidth={1.8} markerEnd={arrow(id)} />
+  );
+  return (
+    <Svg
+      id={id}
+      label="Generative AI goes once from prompt to model to output. Agentic AI starts from a goal and loops through plan, act with a tool, and check the result until the goal is done."
+      h={232}
+    >
+      <text x={64} y={16} textAnchor="middle" className="bold">Generative AI</text>
+      <text x={64} y={30} textAnchor="middle" className="t-xs muted">one answer</text>
+      {box("💬 Prompt", "you ask", 12, 42, 1)}
+      {ln(64, 82, 64, 98)}
+      {box("🧠 Model", "writes", 12, 100, 2)}
+      {ln(64, 140, 64, 156)}
+      {box("📄 Output", "you decide next", 12, 158, 4)}
+      <line x1={140} y1={34} x2={140} y2={232} className="sline" strokeWidth={1} strokeDasharray="3 4" />
+      <text x={252} y={16} textAnchor="middle" className="bold">Agentic AI</text>
+      <text x={252} y={30} textAnchor="middle" className="t-xs muted">works towards a goal</text>
+      {box("🎯 Goal", "you set it", 200, 42, 1)}
+      {ln(252, 82, 252, 98)}
+      {box("🗺️ Plan", "next step", 152, 100, 2, 96)}
+      {box("🛠️ Act", "search, code, apps", 258, 100, 3, 96)}
+      {ln(248, 120, 256, 120)}
+      {box("🔍 Check", "did it work?", 205, 160, 2, 96)}
+      {ln(306, 140, 280, 158)}
+      {ln(220, 160, 196, 142)}
+      <text x={252} y={222} textAnchor="middle" className="t-xs muted">repeat until done ✓</text>
+    </Svg>
+  );
+}
+
 const registry: Record<GraphicId, () => ReactNode> = {
   "ai-nesting": AiNesting,
   "learning-loop": LearningLoop,
@@ -851,6 +896,7 @@ const registry: Record<GraphicId, () => ReactNode> = {
   diffusion: Diffusion,
   "rl-loop": RlLoop,
   scaling: Scaling,
+  "agent-loop": AgentLoop,
 };
 
 export function Graphic({ id }: { id: GraphicId }) {

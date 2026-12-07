@@ -76,3 +76,22 @@ export const termExamples: Record<string, string> = {
   Chatbot: "Typing \"plan a three-day trip to Lisbon\" and getting back an itinerary you can refine in conversation is using a chatbot.",
   AGI: "Today's AI can be superhuman at narrow tasks like chess yet fail at simple everyday reasoning. An AGI would handle a new job it was never trained for about as well as a capable person.",
 };
+
+/** The 15 terms a beginner should learn first, in reading order: shown on /glossary and /glossary/cheat-sheet. */
+export const starterTerms = [
+  "Artificial intelligence",
+  "Machine learning",
+  "Deep learning",
+  "Neural network",
+  "Training data",
+  "Parameters / weights",
+  "Generative AI",
+  "LLM",
+  "Token",
+  "Context window",
+  "Prompt",
+  "Hallucination",
+  "Fine-tuning",
+  "RAG",
+  "Agent",
+];

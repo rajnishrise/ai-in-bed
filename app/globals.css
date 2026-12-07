@@ -4333,3 +4333,33 @@ html[data-warm="on"][data-theme="morning"] body::before {
 .digit-seen { width: 112px; height: 112px; image-rendering: pixelated; background: #0a0f1c; border-radius: 10px; border: 1px solid var(--line-strong); display: block; }
 .digit-neurons { display: grid; grid-template-columns: repeat(8, 12px); gap: 2px; padding: 6px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); }
 .digit-neurons i { width: 12px; height: 12px; border-radius: 50%; background: var(--gold); opacity: calc(0.1 + var(--a) * 0.9); transition: opacity 0.15s ease; }
+
+/* Home: first week, one night at a time */
+.first-week { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+.first-week li { display: grid; grid-template-columns: 74px 1fr auto; gap: 12px; align-items: baseline; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card-fill); }
+.first-week .fw-night { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.first-week .fw-what a { color: inherit; text-decoration: none; }
+.first-week .fw-what a:hover { text-decoration: underline; }
+.first-week .fw-min { font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 520px) { .first-week li { grid-template-columns: 1fr auto; } .first-week .fw-night { grid-column: 1 / -1; } }
+
+/* Glossary: starter terms + printable cheat sheet */
+.starter-terms { margin: 22px 0 28px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card-fill); }
+.starter-terms .section-title { margin: 0 0 10px; font-size: 1.15rem; }
+.starter-terms ol { margin: 0 0 12px; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+.starter-terms li { margin: 3px 0; break-inside: avoid; }
+@media (max-width: 480px) { .starter-terms ol { columns: 1; } }
+.cheat-list { padding-left: 1.4em; }
+.cheat-list li, .cheat-list > div { margin: 6px 0; line-height: 1.45; break-inside: avoid; }
+.cheat-list.all { padding: 0; columns: 2; column-gap: 28px; }
+.cheat-list.all dt { font-weight: 600; }
+.cheat-list.all dd { margin: 0 0 4px; color: var(--muted); font-size: 0.92rem; }
+@media (max-width: 640px) { .cheat-list.all { columns: 1; } }
+@media print {
+  .site-header, .site-footer, .no-print, .skip-link, .install-banner { display: none !important; }
+  .cheat-sheet { max-width: none; padding: 0; color: #000; }
+  .cheat-sheet a { color: #000; text-decoration: none; }
+  .cheat-sheet .cheat-list.all dd, .cheat-sheet .muted, .cheat-sheet .lead { color: #333; }
+  .cheat-sheet .cheat-list.all { columns: 2; font-size: 10pt; }
+  body { background: #fff !important; }
+}

@@ -324,6 +324,104 @@ export const comparisons: Comparison[] = [
     terms: ["Chatbot", "Agent", "LLM", "Prompt injection", "Chain of thought"],
     lessons: ["advanced/agents-in-depth", "advanced/rag-and-agents", "beginner/meet-llms"],
   },
+  {
+    slug: "ai-vs-machine-learning-vs-deep-learning",
+    a: "AI",
+    b: "Machine learning",
+    title: "AI vs machine learning vs deep learning: what's the difference?",
+    seoTitle: "AI vs Machine Learning vs Deep Learning: The Difference, Simply",
+    description:
+      "AI is the goal of making computers act smart. Machine learning is one way to get there, by learning from examples. Deep learning is a kind of machine learning that uses many-layered neural networks. The differences, examples and how they fit together.",
+    published: "2026-12-07",
+    answer:
+      "Artificial intelligence (AI) is the big goal: computers doing things we'd call smart, like understanding speech or playing chess. Machine learning (ML) is one way to reach that goal, where the computer learns rules from examples instead of being told them. Deep learning is a kind of machine learning that uses neural networks with many layers, and it powers today's chatbots, image generators and voice assistants. So all deep learning is machine learning, and all machine learning is AI, but not all AI is machine learning.",
+    rows: [
+      { aspect: "What it is", a: "The whole field: making machines act intelligently", b: "A subset of AI: learning patterns from data" },
+      { aspect: "How it gets its rules", a: "Hand-written rules, search, logic or learning", b: "Learned from examples; deep learning learns them with many-layered neural networks" },
+      { aspect: "Data needed", a: "Can need none (rule-based systems)", b: "Lots of examples; deep learning needs the most" },
+      { aspect: "Example without the other", a: "A chess engine built only from search and hand-written rules", b: "Every ML system counts as AI, so there is none" },
+      { aspect: "Classic examples", a: "Expert systems, route planners, game AI", b: "Spam filters, recommendations; deep learning: ChatGPT, face unlock" },
+      { aspect: "Where deep learning fits", a: "Inside machine learning, which is inside AI", b: "The many-layered neural-network branch of machine learning" },
+    ],
+    whenA: [
+      "You're talking about the whole field or the goal",
+      "The system follows rules people wrote, like a thermostat schedule or a tax calculator",
+      "You don't know or care how it works inside",
+    ],
+    whenB: [
+      "The system improves by learning from data",
+      "You'd say \"trained on\" (say deep learning if it uses a large neural network)",
+      "Rules are too fuzzy to write by hand, like spotting a cat in a photo",
+    ],
+    example:
+      "A spam filter shows all three. An old filter that blocks any email containing \"free money\" follows a rule a person wrote: that's AI without machine learning. A filter that studied thousands of emails marked spam or not spam learned its own rules: that's machine learning. A filter that uses a large neural network to read the whole message, wording and all, is deep learning.",
+    faqs: [
+      {
+        q: "Is ChatGPT AI or machine learning?",
+        a: "Both, and more specifically deep learning. ChatGPT is a large language model, a deep neural network trained on huge amounts of text, which makes it machine learning, which makes it AI.",
+      },
+      {
+        q: "Can AI exist without machine learning?",
+        a: "Yes. Early AI, such as chess programs and expert systems, used rules and search written by people. Most AI today uses machine learning because learning from data works better for messy problems like language and images.",
+      },
+      {
+        q: "Is deep learning better than machine learning?",
+        a: "Not always. Deep learning shines with huge datasets and messy inputs such as images, audio and text. For small, tidy tables of data, simpler machine learning like decision trees is often as accurate, faster and easier to explain.",
+      },
+      {
+        q: "Where does generative AI fit?",
+        a: "Generative AI, which makes new text, images or sound, is built with deep learning. It sits inside deep learning, inside machine learning, inside AI.",
+      },
+    ],
+    terms: ["Artificial intelligence", "Machine learning", "Deep learning", "Neural network", "Generative AI", "Expert system"],
+    lessons: ["beginner/what-is-ai", "beginner/how-machines-learn", "beginner/neural-networks-gently"],
+    graphic: { id: "ai-nesting", caption: "AI contains machine learning, which contains deep learning. Generative AI is built with deep learning." },
+  },
+  {
+    slug: "agentic-ai-vs-generative-ai",
+    a: "Generative AI",
+    b: "Agentic AI",
+    title: "Agentic AI vs generative AI: what's the difference?",
+    seoTitle: "Agentic AI vs Generative AI: The Difference in Simple Terms",
+    description:
+      "Generative AI makes things when you ask: text, images, code. Agentic AI is given a goal and works towards it, planning steps, using tools and checking results. The difference in simple terms, with examples.",
+    published: "2026-12-07",
+    answer:
+      "Generative AI creates something when you ask: an email, a picture, a piece of code. You prompt, it answers, and you decide what to do next. Agentic AI is given a goal and works towards it on its own: it plans steps, uses tools such as search, code or apps, looks at the results and keeps going until the job is done. Most AI agents use a generative model as their brain, so agentic AI is generative AI plus planning, tools and the freedom to act, which also means it needs tighter limits and human checks.",
+    rows: [
+      { aspect: "You give it", a: "A prompt", b: "A goal" },
+      { aspect: "It gives back", a: "Content: text, images, audio, code", b: "A finished task, plus a report of what it did" },
+      { aspect: "Steps", a: "One answer per prompt", b: "A loop: plan, act, check, repeat" },
+      { aspect: "Tools", a: "Usually none", b: "Search, code, files, apps (often via MCP)" },
+      { aspect: "Who decides the next step", a: "You", b: "The agent, within the limits you set" },
+      { aspect: "Main risk", a: "Wrong or made-up content", b: "Wrong actions, prompt injection, runaway costs" },
+    ],
+    whenA: ["You want a draft, an idea or an explanation", "You'll review and use the output yourself", "The task fits in one step"],
+    whenB: ["The task takes many steps across tools", "Results can be checked automatically or reviewed at the end", "It's routine work you can describe clearly"],
+    example:
+      "Ask generative AI \"write an email inviting the team to a meeting\" and you get a draft to send yourself. Ask an agent \"set up a meeting with the team next week\" and it checks everyone's calendar, picks a time, sends the invites and tells you when it's booked.",
+    faqs: [
+      {
+        q: "Is ChatGPT agentic AI?",
+        a: "Sometimes. Plain chat is generative AI. When it searches the web, runs code or carries out a multi-step task on its own in agent mode, it's acting as agentic AI.",
+      },
+      {
+        q: "What is an example of agentic AI?",
+        a: "A coding agent that reads a codebase, fixes a bug across several files and runs the tests; a research agent that searches dozens of pages and writes a sourced report; a browser agent that fills in forms for you.",
+      },
+      {
+        q: "Is agentic AI the same as an AI agent?",
+        a: "Nearly. An AI agent is one system that acts towards a goal. Agentic AI is the broader idea, and can mean several agents working together.",
+      },
+      {
+        q: "Is agentic AI safe?",
+        a: "It can be, with limits: give it only the permissions it needs, ask it to confirm before spending money or sending messages, and review what it did. More freedom to act means more ways for a mistake to matter.",
+      },
+    ],
+    terms: ["Generative AI", "Agent", "LLM", "Prompt injection", "Chain of thought"],
+    lessons: ["advanced/agents-in-depth", "advanced/rag-and-agents", "beginner/meet-llms"],
+    graphic: { id: "agent-loop", caption: "Generative AI answers once. Agentic AI loops: plan, act with a tool, check the result, and repeat until the goal is met." },
+  },
 ];
 
 /** "Precision vs recall", "CNN vs transformer", "Chatbot vs AI agent": the second name lowercased unless it starts with an acronym. */
@@ -334,3 +432,16 @@ export const getComparison = (slug: string) => comparisons.find((c) => c.slug ==
 
 /** Comparisons that involve a glossary term, for links on term pages. */
 export const comparisonsForTerm = (term: string) => comparisons.filter((c) => c.terms.includes(term));
+
+/** One comparison as Markdown, for llms-full.txt. */
+export const compareMarkdown = (c: Comparison, url: string) =>
+  [
+    `## ${c.title}`,
+    `Source: ${url}`,
+    c.answer,
+    [`| | ${c.a} | ${c.b} |`, "|---|---|---|", ...c.rows.map((r) => `| ${r.aspect} | ${r.a} | ${r.b} |`)].join("\n"),
+    `**Use ${c.a} when:**\n${c.whenA.map((w) => `- ${w}`).join("\n")}`,
+    `**Use ${c.b} when:**\n${c.whenB.map((w) => `- ${w}`).join("\n")}`,
+    `**Example:** ${c.example}`,
+    ...c.faqs.map((f) => `**${f.q}** ${f.a}`),
+  ].join("\n\n");

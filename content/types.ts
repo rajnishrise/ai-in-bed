@@ -1,6 +1,7 @@
 export type LevelId = "beginner" | "intermediate" | "advanced";
 
 export type GraphicId =
+  | "agent-loop"
   | "ai-nesting"
   | "learning-loop"
   | "three-learnings"
