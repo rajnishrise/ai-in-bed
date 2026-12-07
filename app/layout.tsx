@@ -8,6 +8,7 @@ import { TabBar } from "@/components/NavLinks";
 import { JsonLd } from "@/components/JsonLd";
 import { InstallButton, ServiceWorker } from "@/components/Offline";
 import { WarmthToggle } from "@/components/WarmthToggle";
+import { SameLinkToTop } from "@/components/SameLinkToTop";
 import { ADSENSE_CLIENT } from "@/lib/ads";
 import { organization, website } from "@/lib/schema";
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
@@ -134,6 +135,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </footer>
         <TabBar />
         <ServiceWorker />
+        <SameLinkToTop />
         <Analytics />
       </body>
     </html>

@@ -12,6 +12,8 @@
 
 **Built:** components/PathView.tsx (trail/rail/sky; rail unused for now), lesson drawings from lib/lessonMotif.ts (title guess, else first card art). LessonList removed. Home: drawn stats, first week tiles, track cards show 4 lesson drawings, How it works drawings, Everyday/case studies/blog as picture cards (components/ArtTiles.tsx). Owner asked for clickable "A night on AI in Bed" steps: tapping a step jumps the phone loop to that scene (components/HomePreviewSteps.tsx, Web Animations currentTime) + "Try it" links. Home HTML 124 -> 204 KB raw (35 KB gzip); SVG <use> sprite would cut it but Safari/Firefox styling of use clones is unverified, so not done. Screens in project files ai-in-bed-previews/visual-paths/built/.
 
+**Same-page links (2026-12-07):** tapping the logo, a nav link or a tab for the page you're on now glides to the top (components/SameLinkToTop.tsx, one document click listener in the layout; skips # links, new-tab and modifier clicks). Checked 7 nav links desktop + 5 tabs phone + footer logo.
+
 **Known small issue:** lesson page has a tiny load shift (CLS 0.04) on the first slide in swipe mode.
 
 ## Treg plan + crawler files (2026-12-07, branch claude/project-thread-fo7xde)
