@@ -8,9 +8,9 @@
 
 **Done in this branch:** Compare pages in llms-full.txt (compareMarkdown in content/compare.ts); case studies in llms-full.txt (caseMarkdown, with numbered sources); llms.txt gets its own Case studies heading + Interactive demos; Optional links About/editorial, RSS, sitemap. Build passes.
 
-**Treg:** prepaid balance $1.00 (2026-12-07). Plan sent to owner; no paid calls at scale until OK.
+**Treg:** owner chose both plans; research run cost $0.13 (balance $0.87). Notes in project files ai-in-bed-research/treg-2026-12/notes.md. Big find: ChatGPT cites us #1 for "free open-source AI course with quizzes" but flags no licence.
 
-**Needs owner:** merge PR; pick/OK the Treg plan.
+**Needs owner:** merge PR #20; OK the page-change list and licence choice (proposed CC BY 4.0 content + MIT code).
 
 ## Explain buttons, case studies, demo, home preview (2026-12-07, branch claude/project-thread-q9elsj)
 
