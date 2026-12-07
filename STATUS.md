@@ -1,5 +1,17 @@
 # Status
 
+## Home graphics, visual paths, Home jump + mobile shake (2026-12-07, branch claude/project-thread-qdil4o)
+
+**Goal:** fewer walls of text on home; learning paths (level lists, tracks, 30-day plan, home first week) drawn as graphics; fix two bugs.
+
+**Bugs fixed (verified on local build with Playwright):**
+- Home click jump: `scroll-behavior: smooth` on html made Next's scroll-to-top animate, so its follow-up check scrolled the page down to "A night on AI in Bed" (~695px on desktop). Fix: `data-scroll-behavior="smooth"` on <html> (Next 16 opt-in). Now jumps straight to top.
+- Mobile shake: home hero moon glow (inset -30%, flicker scale 0.99-1.04) poked 12px past the right edge on phones, so page width "breathed". Fix: `.hero { overflow-x: clip }`. Swept 19 pages at 390px: none wider than the screen.
+
+**Design:** options being drafted; owner to pick before final build.
+
+**Known small issue:** lesson page has a tiny load shift (CLS 0.04) on the first slide in swipe mode.
+
 ## Treg plan + crawler files (2026-12-07, branch claude/project-thread-fo7xde)
 
 **Goal:** pick the 2 best uses of the Treg data connector (SEO/SERP, keywords, backlinks, AI-answer checks, image gen) to improve the site; keep crawler/agent files current.

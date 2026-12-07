@@ -72,7 +72,7 @@ const themeScript = `try{var d=document.documentElement,t=localStorage.getItem('
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="night" className={`${body.variable} ${display.variable} ${book.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="night" data-scroll-behavior="smooth" className={`${body.variable} ${display.variable} ${book.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Google AdSense. Ads appear only where <AdSlot> is placed (blog, Everyday AI, glossary); no Auto ads. */}
