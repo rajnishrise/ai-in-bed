@@ -1,5 +1,17 @@
 # Status
 
+## Treg plan + crawler files (2026-12-07, branch claude/project-thread-fo7xde)
+
+**Goal:** pick the 2 best uses of the Treg data connector (SEO/SERP, keywords, backlinks, AI-answer checks, image gen) to improve the site; keep crawler/agent files current.
+
+**Found:** sitemap, robots (15 AI crawlers named), llms.txt, llms-full.txt, per-page .md, RSS, IndexNow key all exist. Gaps: llms-full had no Compare pages; llms.txt didn't link About/editorial, RSS or sitemap. Case studies (PR #19) not in llms files yet.
+
+**Done in this branch:** Compare pages in llms-full.txt (compareMarkdown in content/compare.ts); llms.txt Optional links About/editorial, RSS, sitemap. Build passes.
+
+**Treg:** prepaid balance $1.00 (2026-12-07). Plan sent to owner; no paid calls at scale until OK.
+
+**Needs owner:** merge PR; pick/OK the Treg plan.
+
 ## Night theme: Candlelight -> Midnight Ink (2026-12-07, branch claude/project-thread-r4boox)
 
 **Goal:** replace the brown night theme with dark blue; morning theme unchanged.

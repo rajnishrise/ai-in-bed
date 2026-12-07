@@ -334,3 +334,16 @@ export const getComparison = (slug: string) => comparisons.find((c) => c.slug ==
 
 /** Comparisons that involve a glossary term, for links on term pages. */
 export const comparisonsForTerm = (term: string) => comparisons.filter((c) => c.terms.includes(term));
+
+/** One comparison as Markdown, for llms-full.txt. */
+export const compareMarkdown = (c: Comparison, url: string) =>
+  [
+    `## ${c.title}`,
+    `Source: ${url}`,
+    c.answer,
+    [`| | ${c.a} | ${c.b} |`, "|---|---|---|", ...c.rows.map((r) => `| ${r.aspect} | ${r.a} | ${r.b} |`)].join("\n"),
+    `**Use ${c.a} when:**\n${c.whenA.map((w) => `- ${w}`).join("\n")}`,
+    `**Use ${c.b} when:**\n${c.whenB.map((w) => `- ${w}`).join("\n")}`,
+    `**Example:** ${c.example}`,
+    ...c.faqs.map((f) => `**${f.q}** ${f.a}`),
+  ].join("\n\n");

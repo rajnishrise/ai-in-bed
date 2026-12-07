@@ -56,7 +56,10 @@ export function GET() {
       .map((t) => `- [What is ${termInSentence(t.term)}?](${absoluteUrl(`/glossary/${termSlug(t.term)}`)}): ${t.def}`),
     "",
     "## Optional",
-    `- [Full text of every lesson](${absoluteUrl("/llms-full.txt")}): all lessons as one Markdown file.`,
+    `- [Full text](${absoluteUrl("/llms-full.txt")}): every lesson, blog post, comparison, Everyday AI guide and glossary term as one Markdown file.`,
+    `- [About and editorial standards](${absoluteUrl("/about#editorial")}): who writes AI in Bed and how lessons are checked and corrected.`,
+    `- [Blog RSS feed](${absoluteUrl("/blog/rss.xml")}): new posts as they are published.`,
+    `- [Sitemap](${absoluteUrl("/sitemap.xml")}): every page with its last-updated date.`,
     `- [Contribute](${absoluteUrl("/contribute")}): how to suggest edits or new lessons.`,
     "",
   ];
