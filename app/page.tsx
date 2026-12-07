@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { plan } from "@/content/plan";
 import { sortedPosts } from "@/content/blog";
 import { everydayGuides } from "@/content/everyday";
 import { caseStudies } from "@/content/case-studies";
@@ -69,7 +70,7 @@ export default function Home() {
               Understand AI, <em>one quiet night</em> at a time.
             </h1>
             <p className="lead">
-              Learn AI for free in calm, ten-minute lessons, from first ideas to how ChatGPT-style models work. Clear
+              Learn AI for free in calm, ten-minute lessons, one a night, from first ideas to how ChatGPT-style models work. Clear
               pictures, quick checks that stick, and the best free AI courses on the web when you want more.
             </p>
             <div className="hero-cta">
@@ -124,6 +125,38 @@ export default function Home() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="wrap section" aria-labelledby="first-week">
+        <p className="kicker">Start tonight · 10 minutes a night</p>
+        <h2 id="first-week" className="section-title">
+          Your first week, one night at a time
+        </h2>
+        <ol className="first-week">
+          {plan.slice(0, 7).map((d) => (
+            <li key={d.day}>
+              <span className="fw-night">Night {d.day}</span>
+              {d.kind === "lessons" ? (
+                <span className="fw-what">
+                  {d.lessons.map((l, i) => (
+                    <span key={l.key}>
+                      {i > 0 && " + "}
+                      <Link href={l.href}>{l.title}</Link>
+                    </span>
+                  ))}
+                </span>
+              ) : (
+                <span className="fw-what">
+                  <Link href={d.href}>{d.title}</Link>
+                </span>
+              )}
+              <span className="fw-min muted">{d.minutes} min</span>
+            </li>
+          ))}
+        </ol>
+        <Link href="/learn-ai-in-30-days" className="text-link" style={{ marginTop: 14, display: "inline-flex" }}>
+          Keep going: the free 30-night plan <Icon name="arrow" size={16} />
+        </Link>
       </section>
 
       <section className="wrap section">

@@ -9,6 +9,17 @@ export type Release = {
 export const releases: Release[] = [
   {
     date: "2026-12-08",
+    title: "Two new comparisons, a printable cheat sheet and an open licence",
+    notes: [
+      "New comparisons: AI vs machine learning vs deep learning, and agentic AI vs generative AI.",
+      "The glossary starts with the 15 terms to learn first, and there's a printable AI terms cheat sheet you can save as a PDF.",
+      "The home page shows your first week, one night at a time, and the free AI courses guide has an at-a-glance table.",
+      "Lessons and other writing are now licensed CC BY 4.0, so teachers and other courses can reuse them with credit. The code is MIT.",
+    ],
+    lessons: [],
+  },
+  {
+    date: "2026-12-08",
     title: "Explain this, real-company case studies and a live AI demo",
     notes: [
       "Every lesson card and glossary word now has a ✦ Explain this button with a plainer version and an everyday example, written by hand.",

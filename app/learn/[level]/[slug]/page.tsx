@@ -25,7 +25,7 @@ import { pageSeo } from "@/content/seo";
 import { ReadingBar } from "@/components/ReadingBar";
 import { ReaderToggle, ReelChrome, SwipeHint } from "@/components/Reel";
 import { lessonTerms, termSlug, relatedLessons } from "@/lib/glossary";
-import { lessonModified, lessonPublished, publisher } from "@/lib/schema";
+import { lessonModified, lessonPublished, publisher, CONTENT_LICENSE } from "@/lib/schema";
 import { SITE_NAME, absoluteUrl, suggestEditUrl } from "@/lib/site";
 
 type Params = { level: string; slug: string };
@@ -218,6 +218,7 @@ export default async function LessonPage({ params }: { params: Promise<Params> }
               author: publisher,
               timeRequired: `PT${lesson.minutes}M`,
               isAccessibleForFree: true,
+              license: CONTENT_LICENSE,
               inLanguage: "en",
               teaches: lesson.takeaways,
               about: terms.map((t) => ({

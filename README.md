@@ -43,3 +43,7 @@ Lessons are original summaries written for this site. They link to and credit th
 - **Analytics:** enable Web Analytics in the Vercel project (Analytics tab). Lesson ratings are sent as the custom event `Lesson feedback`; custom events need a Vercel Pro plan, page views work on every plan.
 - Share images use Instrument Serif (SIL Open Font License, see `assets/fonts/OFL.txt`).
 - **Search and AI answers:** every page carries structured data (`lib/schema.ts`), `/llms.txt` and `/llms-full.txt` give AI assistants a map and the full lesson text, and `robots.ts` names the AI crawlers that are welcome. After a deploy with new pages, run `npm run indexnow -- https://your-domain` to tell Bing and Copilot right away.
+
+## Licence
+
+Lessons and other written content (lessons, quizzes, blog posts, comparisons, guides, glossary, case-study text and original illustrations) are licensed under [CC BY 4.0](LICENSE-CONTENT): share and adapt them freely with credit to "AI in Bed (aiinbed.com)". The code is [MIT](LICENSE). Linked third-party material keeps its own licence.

@@ -1,0 +1,26 @@
+AI in Bed content licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 AI in Bed contributors
+
+The written and illustrated content of AI in Bed (https://www.aiinbed.com) is
+licensed under the Creative Commons Attribution 4.0 International licence.
+This covers lessons, quizzes, blog posts, comparisons, Everyday AI guides,
+glossary entries, case-study text and the original SVG illustrations, mainly
+in content/ and components/graphics/ and components/cardArt/.
+
+You are free to share and adapt this material for any purpose, including
+commercially, as long as you give appropriate credit, link to the licence and
+indicate if changes were made. Suggested credit:
+
+    "From AI in Bed (aiinbed.com), CC BY 4.0"
+
+Licence summary: https://creativecommons.org/licenses/by/4.0/
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Not covered by this licence:
+- Third-party material that lessons link to or quote (courses, papers, videos,
+  articles). Each keeps its own licence; see the /resources page.
+- Fonts, which keep their own licences (see assets/fonts/).
+- The AI in Bed name and logo, which may not be used to suggest endorsement.
+
+The code is licensed under MIT: see LICENSE.

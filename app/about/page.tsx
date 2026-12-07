@@ -102,6 +102,16 @@ export default function AboutPage() {
         The whole site is open source on <a href={REPO_URL}>GitHub</a>. Anyone can report a mistake, suggest a topic or
         write a lesson. See <Link href="/contribute">how to contribute</Link>.
       </p>
+      <p id="license">
+        <strong>Licence.</strong> Lessons, quizzes, blog posts, comparisons, guides, the glossary and our illustrations
+        are licensed under{" "}
+        <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">
+          Creative Commons Attribution 4.0 (CC BY 4.0)
+        </a>
+        : you can share and adapt them for any purpose, including in your own course, as long as you credit &ldquo;AI in
+        Bed (aiinbed.com)&rdquo;. The code is MIT licensed. Material we link to keeps its own licence, listed in the{" "}
+        <Link href="/resources">Library</Link>.
+      </p>
 
       <h2 className="section-title" style={{ marginTop: 36 }}>
         Find us

@@ -127,7 +127,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </nav>
             <p className="footer-note muted">
               Lessons are original summaries that credit and link to the open and free material they draw on. See the{" "}
-              <Link href="/resources">Library</Link> for every source and its licence.
+              <Link href="/resources">Library</Link> for every source and its licence. Our lessons are{" "}
+              <Link href="/about#license">CC BY 4.0</Link> and the code is MIT.
             </p>
           </div>
         </footer>

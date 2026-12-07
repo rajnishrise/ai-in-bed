@@ -10,7 +10,11 @@
 
 **Treg:** owner chose both plans; research run cost $0.13 (balance $0.87). Notes in project files ai-in-bed-research/treg-2026-12/notes.md. Big find: ChatGPT cites us #1 for "free open-source AI course with quizzes" but flags no licence.
 
-**Needs owner:** merge PR #20; OK the page-change list and licence choice (proposed CC BY 4.0 content + MIT code).
+**Owner chose "All six" (2026-12-07); built in PR #20:** LICENSE (MIT code) + LICENSE-CONTENT (CC BY 4.0), licence in schema (WebSite, Course, lessons), footer, About#license, llms.txt, README; /free-ai-courses at-a-glance table (coding/certificate/sign-up); Compare: AI vs ML vs DL (ai-nesting graphic) and agentic vs generative AI (new agent-loop SVG); home "first week" 7 nights from content/plan.ts + "one a night" copy; glossary 15 starter terms (starterTerms in content/glossary-examples.ts) + /glossary/cheat-sheet printable. Changelog entry 2026-12-08. Build passes; screenshots in project files ai-in-bed-previews/treg-round/.
+
+**Decisions:** licence CC BY 4.0 content + MIT code (proposed; owner can change before merge). Re-run the ChatGPT check ~4 weeks after deploy.
+
+**Needs owner:** review + merge PR #20; then GSC Request indexing for the 2 Compare pages and /glossary/cheat-sheet.
 
 ## Explain buttons, case studies, demo, home preview (2026-12-07, branch claude/project-thread-q9elsj)
 
