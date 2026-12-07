@@ -534,7 +534,7 @@ export const caseMarkdown = (c: CaseStudy, url: string) =>
     "### How the AI works",
     c.systems.map((s) => `- **${s.name}:** ${s.text}`).join("\n"),
     "### Timeline",
-    c.timeline.map((t) => `- ${t.when}: ${t.text} [${t.src}]`).join("\n"),
+    c.timeline.map((t) => `- ${t.when}: ${t.text}${t.text.includes(`[${t.src}]`) ? "" : ` [${t.src}]`}`).join("\n"),
     "### Results",
     c.results.map((r) => `- ${r}`).join("\n"),
     "### Limits",
