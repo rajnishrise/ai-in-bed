@@ -3352,6 +3352,8 @@ html[data-warm="on"][data-theme="morning"] body::before {
   background: none;
   border-bottom: 0;
   isolation: isolate;
+  /* The moon's glow (and its flicker) reaches past the right edge on phones; clip it sideways so the page can't wobble. */
+  overflow-x: clip;
 }
 .hero::after {
   content: "";
