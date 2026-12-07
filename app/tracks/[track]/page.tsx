@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { SaveOffline } from "@/components/Offline";
 import { TrackPath } from "@/components/TrackPath";
+import { lessonMotif } from "@/lib/lessonMotif";
 import { getTrack, trackLessons, tracks } from "@/content/tracks";
 import { Faq } from "@/components/Faq";
 import { pageSeo } from "@/content/seo";
@@ -72,6 +73,7 @@ export default async function TrackPage({ params }: { params: Promise<Params> })
           summary: s.lesson.summary,
           levelName: s.level.name,
           minutes: s.lesson.minutes,
+          motif: lessonMotif(s.level.id, s.lesson),
         }))}
       />
       <SaveOffline id={`track-${t.id}`} label="this track" urls={[`/tracks/${t.id}`, ...steps.map((s) => s.href)]} />

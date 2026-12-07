@@ -7,6 +7,7 @@ import { Faq } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PlanCalendar, PlanPath } from "@/components/PlanPath";
 import { courseDetails } from "@/lib/schema";
+import { motifForKey } from "@/lib/lessonMotif";
 import { SITE_NAME, absoluteUrl } from "@/lib/site";
 
 const perNight = Math.round(planMinutes / PLAN_DAYS);
@@ -56,7 +57,7 @@ export default function PlanPage() {
         large language models, RAG, agents and AI safety. Every seventh night is a short review.
       </p>
       <PlanCalendar days={plan} />
-      <PlanPath days={plan} />
+      <PlanPath days={plan} motifs={Object.fromEntries(plan.map((d) => [d.day, d.kind === "lessons" ? motifForKey(d.lessons[0].key) : d.kind === "review" ? "loop" : "flag"]))} />
       <p className="muted" style={{ marginTop: 24 }}>
         Prefer a shorter path for one goal? Try a <Link href="/tracks">learning track</Link>. Want a certificate at the
         end? See <Link href="/free-ai-courses-with-certificates">free AI courses with certificates</Link>.

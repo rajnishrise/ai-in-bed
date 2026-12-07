@@ -8,7 +8,9 @@
 - Home click jump: `scroll-behavior: smooth` on html made Next's scroll-to-top animate, so its follow-up check scrolled the page down to "A night on AI in Bed" (~695px on desktop). Fix: `data-scroll-behavior="smooth"` on <html> (Next 16 opt-in). Now jumps straight to top.
 - Mobile shake: home hero moon glow (inset -30%, flicker scale 0.99-1.04) poked 12px past the right edge on phones, so page width "breathed". Fix: `.hero { overflow-x: clip }`. Swept 19 pages at 390px: none wider than the screen.
 
-**Design:** options being drafted; owner to pick before final build.
+**Decision (owner, 2026-12-07):** paths = mix: A constellation trail on level pages and track pages, C night-sky tiles on the 30-day plan and home first week (compact for 30 nights).
+
+**Built:** components/PathView.tsx (trail/rail/sky; rail unused for now), lesson drawings from lib/lessonMotif.ts (title guess, else first card art). LessonList removed. Home: drawn stats, first week tiles, track cards show 4 lesson drawings, How it works drawings, Everyday/case studies/blog as picture cards (components/ArtTiles.tsx). Owner asked for clickable "A night on AI in Bed" steps: tapping a step jumps the phone loop to that scene (components/HomePreviewSteps.tsx, Web Animations currentTime) + "Try it" links. Home HTML 124 -> 204 KB raw (35 KB gzip); SVG <use> sprite would cut it but Safari/Firefox styling of use clones is unverified, so not done. Screens in project files ai-in-bed-previews/visual-paths/built/.
 
 **Known small issue:** lesson page has a tiny load shift (CLS 0.04) on the first slide in swipe mode.
 

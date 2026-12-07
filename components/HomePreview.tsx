@@ -1,15 +1,12 @@
+import { HomePreviewSteps } from "./HomePreviewSteps";
+
 /**
  * Home page "what to expect" preview: a drawn phone that loops through the
  * three things a night on AI in Bed involves: swiping a lesson card, answering
- * a quick check and playing with a lab. Pure HTML + CSS (no JS, no video), so
+ * a quick check and playing with a lab. HTML + CSS (no video); tapping a step jumps to its scene, so
  * it costs a few KB and follows the night/morning theme. Respects
  * prefers-reduced-motion by showing the first scene still.
  */
-const steps = [
-  { n: "01", title: "Swipe through a lesson", text: "One idea per card, with a drawing. About ten minutes a night." },
-  { n: "02", title: "Answer a quick check", text: "Tap an answer and see why. It comes back later so it sticks." },
-  { n: "03", title: "Play with a lab", text: "Drag a slider and watch the idea move, right in your browser." },
-];
 
 export function HomePreview() {
   return (
@@ -19,17 +16,7 @@ export function HomePreview() {
         <h2 id="hp-title" className="section-title">
           A night on AI in Bed
         </h2>
-        <ol className="hp-steps">
-          {steps.map((s, i) => (
-            <li key={s.n} className={`hp-step hp-s${i + 1}`}>
-              <span className="hp-n">{s.n}</span>
-              <span>
-                <strong>{s.title}</strong>
-                <span className="muted">{s.text}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
+        <HomePreviewSteps />
       </div>
 
       <div className="hp-phone" role="img" aria-label="Animated preview: a lesson card swipes up, a quiz answer is tapped and turns correct, then a slider in a lab changes a chart.">

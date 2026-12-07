@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { allQuizzes, getLevel, lessonKey, levels } from "@/content";
 import { LevelComplete } from "@/components/LevelComplete";
 import { JsonLd } from "@/components/JsonLd";
-import { LessonList } from "@/components/LessonList";
+import { PathView } from "@/components/PathView";
+import { newLessonKeys } from "@/content/changelog";
+import { lessonMotif } from "@/lib/lessonMotif";
 import { Constellation } from "@/components/Constellation";
 import { MoonPhase } from "@/components/MoonPhase";
 import { SaveOffline } from "@/components/Offline";
@@ -81,7 +83,23 @@ export default async function LevelPage({ params }: { params: Promise<Params> })
         <p>{seo?.answer ?? level.description}</p>
         <Constellation levelId={level.id} lessonKeys={level.lessons.map((l) => lessonKey(level.id, l.slug))} />
       </header>
-      <LessonList level={level} />
+      <PathView
+        variant="trail"
+        label={`${level.name} lessons`}
+        stops={level.lessons.map((l, i) => {
+          const q = l.blocks.filter((b) => b.kind === "quiz").length;
+          const key = lessonKey(level.id, l.slug);
+          return {
+            id: key,
+            keys: [key],
+            href: `/learn/${level.id}/${l.slug}`,
+            n: i + 1,
+            title: l.title,
+            meta: `${newLessonKeys.has(key) ? "New · " : ""}${l.minutes} min · ${q} quick check${q === 1 ? "" : "s"}`,
+            motif: lessonMotif(level.id, l),
+          };
+        })}
+      />
       <SaveOffline
         id={`level-${level.id}`}
         label={`the ${level.name} level`}
