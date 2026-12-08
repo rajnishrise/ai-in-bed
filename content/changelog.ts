@@ -15,6 +15,7 @@ export const releases: Release[] = [
       "The glossary starts with the 15 terms to learn first, and there's a printable AI terms cheat sheet you can save as a PDF.",
       "The home page shows your first week, one night at a time, and the free AI courses guide has an at-a-glance table.",
       "Lessons and other writing are now licensed CC BY 4.0, so teachers and other courses can reuse them with credit. The code is MIT.",
+      "20 key glossary terms, from AI agents to learning rate, now have full explanations with how it works, common mix-ups and something to try yourself. There's also a Contact page.",
     ],
     lessons: [],
   },

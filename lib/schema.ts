@@ -1,4 +1,5 @@
 import { releases } from "@/content/changelog";
+import { termDeep } from "@/content/glossary-deep";
 import { termSeo } from "@/content/glossary-seo";
 import { pageSeo } from "@/content/seo";
 import { INSTAGRAM_URL, REPO_URL, SITE_ALT_NAMES, SITE_DESCRIPTION, SITE_NAME, absoluteUrl } from "@/lib/site";
@@ -107,6 +108,8 @@ export function levelModified(levelId: string, lessonKeys: string[]) {
 
 export function termModified(term: string) {
   const seo = termSeo[term];
+  const deep = termDeep[term];
+  if (deep) return newest(contentDates.glossary, seo ? seo.updated ?? contentDates.glossarySeo : contentDates.glossary, deep.updated);
   return seo ? newest(contentDates.glossary, seo.updated ?? contentDates.glossarySeo) : contentDates.glossary;
 }
 

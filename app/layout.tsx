@@ -121,6 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/new">What&apos;s new</Link>
               <Link href="/about">About</Link>
               <Link href="/contribute">Contribute</Link>
+              <Link href="/contact">Contact</Link>
               <Link href="/privacy">Privacy</Link>
               <a href={INSTAGRAM_URL} rel="me noopener" target="_blank">
                 Instagram

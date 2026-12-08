@@ -7,6 +7,7 @@ import { termExamples } from "@/content/glossary-examples";
 import { termSimple } from "@/content/explain-terms";
 import { ExplainThis } from "@/components/ExplainThis";
 import { termSeo } from "@/content/glossary-seo";
+import { termDeep } from "@/content/glossary-deep";
 import { comparisonsForTerm, vsLabel } from "@/content/compare";
 import { PopularGuides } from "@/components/PopularGuides";
 import { Faq } from "@/components/Faq";
@@ -39,6 +40,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title,
     description,
     alternates: { canonical: path },
+    // Only terms with a full write-up are indexed; short ones live on /glossary.
+    ...(termDeep[t.term] ? {} : { robots: { index: false, follow: true } }),
     openGraph: { siteName: SITE_NAME, type: "article", locale: "en", title, description, url: path },
   };
 }
@@ -58,9 +61,9 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
   const name = termInSentence(term.term);
   const seo = termSeo[term.term];
   const answer = seo?.answer ?? term.def;
+  const deep = termDeep[term.term];
+  // The short answer and example are already shown above, so the FAQ only adds new questions.
   const faqs = [
-    { q: `What is ${name} in simple terms?`, a: answer },
-    ...(example ? [{ q: `What is an example of ${name}?`, a: example }] : []),
     ...(lessons.length
       ? [
           {
@@ -131,6 +134,19 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
         </section>
       )}
 
+      {deep && <AdSlot placement="inContent" />}
+
+      {deep?.sections.map((sec) => (
+        <section key={sec.h} className="term-deep">
+          <h2 className="section-title" style={{ marginTop: 40 }}>
+            {sec.h}
+          </h2>
+          {sec.p.map((para, k) => (
+            <p key={k}>{para}</p>
+          ))}
+        </section>
+      ))}
+
       {seo?.guide && (
         <p className="term-guide">
           <Link href={seo.guide.href} className="text-link">
@@ -138,8 +154,6 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
           </Link>
         </p>
       )}
-
-      <AdSlot placement="inContent" />
 
       {lessons.length > 0 && (
         <>
@@ -216,12 +230,16 @@ export default async function TermPage({ params }: { params: Promise<Params> }) 
         </>
       )}
 
-      <h2 className="section-title" style={{ marginTop: 40 }}>
-        Questions
-      </h2>
-      <Faq faqs={faqs} />
+      {faqs.length > 0 && (
+        <>
+          <h2 className="section-title" style={{ marginTop: 40 }}>
+            Questions
+          </h2>
+          <Faq faqs={faqs} />
+        </>
+      )}
 
-      <AdSlot placement="endOfPage" />
+      {deep && <AdSlot placement="endOfPage" />}
 
       <div style={{ marginTop: 40 }}>
         <PopularGuides title="Start learning AI, free" limit={5} />

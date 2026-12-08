@@ -1,5 +1,17 @@
 # Status
 
+## AdSense "Low value content" fix (2026-12-08, branch claude/project-thread-41yunf)
+
+**Goal:** get AdSense approved after the 2026-12-08 rejection ("Needs attention: Low value content", ads.txt Authorized).
+
+**Cause found (audit of 199 built pages):** 72 glossary term pages had ~40 unique words each (FAQ repeated the short answer and example) and carried ad slots; /compare hub 75 words; no contact page; ~half the site published Nov 26-Dec 7 on a ~2-month-old domain with little traffic.
+
+**Decision (owner, 2026-12-08):** keep the 20 strongest glossary terms and expand them (400+ words each); the other 52 stay on /glossary but their pages are noindex, out of the sitemap and ad-free. Reason: removes thin pages without publishing another big batch.
+
+**Built:** content/glossary-deep.ts (20 terms; adding an entry re-indexes a term), term page renders it + drops duplicate FAQ items; /contact (CONTACT_EMAIL in lib/site.ts, empty for now); footer + About link to Contact; /compare hub shows each pair's answer; /tracks gets "How to choose a track". Screens in project files ai-in-bed-previews/adsense-fix/.
+
+**Needs owner:** merge PR; optionally give a public contact email; wait ~3-4 weeks, publishing 1-2 posts a week, then Request review in AdSense. Keep PR #15 (ad unit IDs) unmerged until approved.
+
 ## Home graphics, visual paths, Home jump + mobile shake (2026-12-07, branch claude/project-thread-qdil4o)
 
 **Goal:** fewer walls of text on home; learning paths (level lists, tracks, 30-day plan, home first week) drawn as graphics; fix two bugs.

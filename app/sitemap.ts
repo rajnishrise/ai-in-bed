@@ -8,6 +8,7 @@ import { glossary } from "@/content/glossary";
 import { resourceGuides } from "@/content/resource-guides";
 import { tracks } from "@/content/tracks";
 import { termSlug } from "@/lib/glossary";
+import { termDeep } from "@/content/glossary-deep";
 import { contentDates, lastUpdated, lessonModified, levelModified, termModified } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
 import { pageSeo } from "@/content/seo";
@@ -73,6 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     { url: absoluteUrl("/learn"), lastModified: updated, changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/about"), lastModified: d(contentDates.about), changeFrequency: "yearly", priority: 0.5 },
+    { url: absoluteUrl("/contact"), lastModified: new Date("2026-12-08"), changeFrequency: "yearly", priority: 0.3 },
     { url: absoluteUrl("/privacy"), lastModified: new Date("2026-11-28"), changeFrequency: "yearly", priority: 0.2 },
     { url: absoluteUrl("/tracks"), lastModified: d(contentDates.tracks), changeFrequency: "monthly", priority: 0.8 },
     ...tracks.map((t) => ({
@@ -90,7 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: absoluteUrl("/glossary"), lastModified: d("2026-12-07"), changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/glossary/cheat-sheet"), lastModified: d("2026-12-07"), changeFrequency: "monthly", priority: 0.5 },
-    ...glossary.map((t) => ({
+    ...glossary.filter((t) => termDeep[t.term]).map((t) => ({
       url: absoluteUrl(`/glossary/${termSlug(t.term)}`),
       lastModified: d(termModified(t.term)),
       changeFrequency: "monthly" as const,
