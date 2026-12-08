@@ -53,18 +53,27 @@ export default function CompareIndex() {
         Pairs of AI terms people often mix up, each with a short answer, a comparison table, when to use which, and a
         real-world example.
       </p>
-      <ul className="link-list" style={{ marginTop: 28 }}>
+      <p>
+        Many AI words come in pairs that sound alike but mean different things, and mixing them up makes the rest of a
+        course harder to follow. Each comparison below starts with the one-paragraph answer shown here. Open it for a
+        side-by-side table, a list of when to use each, a worked example and links to the free lessons that teach both
+        ideas properly.
+      </p>
+      <div style={{ marginTop: 28 }}>
         {comparisons.map((c) => (
-          <li key={c.slug}>
-            <Link href={`/compare/${c.slug}`}>
-              <span>
-                {vsLabel(c)}
-              </span>
-              <Icon name="arrow" size={15} />
-            </Link>
-          </li>
+          <section key={c.slug} className="compare-hub-item">
+            <h2 className="section-title" style={{ marginTop: 28 }}>
+              <Link href={`/compare/${c.slug}`}>{vsLabel(c)}</Link>
+            </h2>
+            <p>{c.answer}</p>
+            <p>
+              <Link href={`/compare/${c.slug}`} className="text-link">
+                Full comparison <Icon name="arrow" size={15} />
+              </Link>
+            </p>
+          </section>
         ))}
-      </ul>
+      </div>
       <p className="muted" style={{ marginTop: 28 }}>
         Looking for one term? Try the <Link href="/glossary">AI glossary</Link>.
       </p>

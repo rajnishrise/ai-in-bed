@@ -26,6 +26,9 @@ export const SITE_URL = (
 export const REPO_URL = "https://github.com/rajnishrise/ai-in-bed";
 
 /** The site's social profiles, linked from the footer and listed in schema sameAs. */
+/** Public contact email shown on /contact. Leave empty to show Instagram and GitHub only. */
+export const CONTACT_EMAIL = "";
+
 export const INSTAGRAM_URL = "https://www.instagram.com/aiinbed/";
 
 /** A pre-filled GitHub issue for reporting a mistake or suggesting an improvement. */

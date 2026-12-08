@@ -121,7 +121,7 @@ export default function AboutPage() {
         <a href={INSTAGRAM_URL} rel="me noopener">
           @aiinbed
         </a>
-        .
+        . To report a mistake or ask a question, see <Link href="/contact">Contact</Link>.
       </p>
     </div>
   );

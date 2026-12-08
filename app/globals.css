@@ -2912,6 +2912,11 @@ strong {
   margin: 0;
 }
 
+.term-deep p {
+  margin: 0 0 1em;
+  line-height: 1.7;
+}
+
 .term-label {
   color: var(--gold);
   font-size: 0.74rem;
