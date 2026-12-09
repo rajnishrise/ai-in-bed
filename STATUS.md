@@ -1,5 +1,15 @@
 # Status
 
+## Weekly blog posts until AdSense re-review (2026-12-09, branch claude/project-thread-1z5rxz)
+
+**Goal:** publish 1-2 quality posts a week (no bursts) from mid-Dec to early Jan 2027, then Request review in AdSense (~Jan 6-8).
+
+**Proposed calendar (awaiting owner OK):** Dec 11 How AI image generators work; Dec 15 Will AI take my job?; Dec 18 How to spot AI images, video and text; Dec 22 What is reinforcement learning?; Dec 29 Using AI chatbots safely and privately; Jan 2 What is AGI?; Jan 5 What is a vector database?
+
+**Automation options:** A (pick) write all 7 now, one review PR, posts hidden until their date, scheduled GitHub Action pushes a small commit on post days so Vercel rebuilds; B weekly Claude routine drafts next post and opens a PR, owner merges each week.
+
+**Next:** owner picks A or B and OKs topics, then build.
+
 ## AdSense "Low value content" fix (2026-12-08, branch claude/project-thread-41yunf)
 
 **Goal:** get AdSense approved after the 2026-12-08 rejection ("Needs attention: Low value content", ads.txt Authorized).
