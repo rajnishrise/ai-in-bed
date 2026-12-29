@@ -9,7 +9,7 @@ import { resources } from "@/content/resources";
 import { Icon, type IconName } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { LevelMeter } from "@/components/LevelMeter";
-import { HeroMoon } from "@/components/HeroMoon";
+import { HeroScene } from "@/components/HeroScene";
 import { HomePreview } from "@/components/HomePreview";
 import { MoonPhase } from "@/components/MoonPhase";
 import { Tonight } from "@/components/Tonight";
@@ -99,7 +99,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <HeroMoon />
+          <HeroScene />
         </div>
         <div className="wrap">
           <ul className="stats">
