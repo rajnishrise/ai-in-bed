@@ -628,6 +628,136 @@ export const termDeep: Record<string, TermDeep> = {
       },
     ],
   },
+  "Bias (in data)": {
+    updated: "2026-12-29",
+    sections: [
+      {
+        h: "How bias gets into a model",
+        p: [
+          "A model learns only from the examples it is shown. If those examples are lopsided, the model copies the lopsidedness, and nobody has to tell it to. A face-recognition system trained mostly on lighter-skinned faces will make more mistakes on darker-skinned faces. A loan model trained on decades of past decisions will learn whatever unfairness was in those decisions, because to the model the past simply is the right answer.",
+          "Bias can slip in at several points: who collected the data, which examples were left out, how people labelled them, and what the model was asked to predict. Even a sensible-sounding target can hide a problem. Predicting \"who was arrested\" is not the same as predicting \"who committed a crime\", because arrests also reflect where police chose to look.",
+        ],
+      },
+      {
+        h: "Why removing the obvious column is not enough",
+        p: [
+          "A common first fix is to delete sensitive fields such as gender or ethnicity from the data. It rarely works on its own. Other fields act as stand-ins, or proxies: a postcode can reveal ethnicity, a first name can reveal gender, and the gaps in a CV can reveal who took time off to raise children. The model finds these patterns because they help it match the past.",
+          "Large language models show the same effect with words. Because they learn from text written by people, they can pick up stereotypes, such as assuming a nurse is a woman or an engineer is a man, unless their makers test for it and correct it.",
+        ],
+      },
+      {
+        h: "How teams find and reduce it",
+        p: [
+          "The most useful habit is to measure results separately for each group instead of looking only at overall accuracy. A model that is 95% accurate overall can still be 99% accurate for one group and 80% for another. Once a gap is visible, teams can collect more examples from the groups that are missing, rebalance the training data, change what the model is asked to predict, or keep a person in the loop for high-stakes decisions.",
+          "There is no single number that proves a model is fair, and different fairness goals can pull against each other. That is why careful teams write down which goal they chose and why, and keep checking after launch, since the people using a system can change over time.",
+        ],
+      },
+      {
+        h: "Bias in the statistics sense",
+        p: [
+          "You will also see \"bias\" used in two narrower ways. In a neural network, a bias is a small extra number added in each neuron so it can shift its output, with nothing to do with fairness. And in the \"bias-variance trade-off\", bias means a model is too simple to capture the real pattern. This page is about the first and most talked-about meaning: unfairness learned from data.",
+        ],
+      },
+    ],
+  },
+
+  Augmentation: {
+    updated: "2026-12-29",
+    sections: [
+      {
+        h: "Augmentation versus automation",
+        p: [
+          "Augmentation means AI makes a person better or faster at a task while the person stays in charge. Automation means the machine does the task instead of the person. The same tool can be used either way. A writing assistant that suggests a clearer sentence, which you accept or ignore, is augmentation. A system that writes and sends customer emails with nobody reading them first is automation.",
+          "The difference matters because it decides who is responsible for the result and who catches the mistakes. With augmentation, a person checks the AI's work and adds judgement, context and care. With automation, mistakes reach the real world directly unless someone designs checks around the system.",
+        ],
+      },
+      {
+        h: "Everyday examples",
+        p: [
+          "A radiologist uses an AI tool that highlights areas on a scan worth a second look, then makes the diagnosis. A programmer uses a coding assistant to draft a function, then reads, tests and fixes it. A teacher asks a chatbot for five practice questions at different levels, then picks and edits the best two. A small-business owner uses AI to turn rough notes into a tidy quote, then checks the prices.",
+          "In each case the AI removes some of the slow or tedious part, and the person keeps the part that needs judgement. Our Everyday AI guides are written in this spirit: every guide ends with what you should still check yourself.",
+        ],
+      },
+      {
+        h: "Why it is often the better choice",
+        p: [
+          "Today's AI is fast and broad but still makes confident mistakes, which people call hallucinations. Keeping a person in the loop catches those mistakes before they cause harm. It also tends to win on results: studies of people working with AI assistants, such as customer support agents and consultants, have found the biggest gains for less experienced workers, as long as the task suits the tool. On tasks outside what the AI does well, blindly trusting it made people's work worse.",
+          "A simple rule: augment where errors are costly or hard to spot, and consider automating only where mistakes are cheap, easy to catch and easy to undo.",
+        ],
+      },
+      {
+        h: "Not to be confused with data augmentation",
+        p: [
+          "In machine learning there is a separate idea with a similar name. Data augmentation means making extra training examples from the ones you have, for example by flipping, cropping or slightly rotating photos, so a model sees more variety and generalises better. It is a training trick, not a way of working with AI.",
+        ],
+      },
+    ],
+  },
+
+  "Open-weight model": {
+    updated: "2026-12-29",
+    sections: [
+      {
+        h: "What \"weights\" are, and why publishing them matters",
+        p: [
+          "A model's weights are the billions of numbers it learned during training. Together they are the model: the code that runs them is fairly small and standard. When a company publishes the weights, anyone can download the model and run it on their own computer or server, without sending their data to the company and without paying per message.",
+          "Well-known families with published weights include Meta's Llama, Mistral's models, Google's Gemma, Alibaba's Qwen and DeepSeek's models. Closed models, such as the ones behind ChatGPT, Claude and Gemini, can only be used through the company's app or API.",
+        ],
+      },
+      {
+        h: "Open-weight is not quite open source",
+        p: [
+          "In traditional software, open source means you get the full source code and the right to use, change and share it. For AI, the closest equivalent would be the training data, the training code and the weights, all under a permissive licence. Most popular models only release the weights, often with a licence that adds conditions, such as limits for very large companies or rules on how the model may be used. That is why many people say \"open-weight\" rather than \"open source\". A few projects, such as AI2's OLMo, also release their data and code.",
+        ],
+      },
+      {
+        h: "Why people choose them",
+        p: [
+          "Privacy: your data never leaves your machine. Cost: after the hardware, there is no per-use fee. Control: you can fine-tune the model on your own examples, for instance with LoRA, and it will not change or disappear when a company updates its service. Learning: you can look inside, measure and experiment in ways a closed API does not allow.",
+          "The trade-offs are real. The largest open-weight models need powerful GPUs, although smaller and quantised versions run on a good laptop. You are responsible for safety filters and updates. And the very best closed models are often still ahead on the hardest tasks, even if the gap has narrowed.",
+        ],
+      },
+      {
+        h: "How to try one",
+        p: [
+          "Free tools such as Ollama and LM Studio let you download a small open-weight model and chat with it on your own computer in a few minutes. Hugging Face hosts thousands of them, each with a model card describing its size, licence and intended use. Our guide to running an LLM locally walks through the steps.",
+        ],
+      },
+    ],
+  },
+
+  Temperature: {
+    updated: "2026-12-29",
+    sections: [
+      {
+        h: "What temperature changes",
+        p: [
+          "A language model writes by choosing one token at a time. At each step it scores every possible next token, and those scores are turned into probabilities. Temperature reshapes those probabilities before one token is picked. A low temperature sharpens them, so the most likely token wins almost every time. A high temperature flattens them, so less likely tokens get picked more often.",
+          "Temperature does not make the model smarter or add knowledge. It only changes how adventurous the choice of words is. At or near 0 the same prompt gives nearly the same answer every time. Around 0.7 to 1 answers vary in wording. Well above 1, replies get surprising and, at the extreme, stop making sense.",
+        ],
+      },
+      {
+        h: "Which setting to use",
+        p: [
+          "Use a low temperature, around 0 to 0.3, when there is one right answer: pulling facts out of a document, writing code, classifying messages or answering maths questions. Use a medium setting, around 0.7, for everyday chat and explanations. Use a higher setting, around 0.9 to 1.2, when you want variety: brainstorming names, poems, story ideas or many different rewrites of a sentence.",
+          "A low temperature does not stop hallucinations. If the model has learned something wrong, it will repeat it confidently and consistently. For accuracy, giving the model good source material, as with RAG, matters far more than temperature.",
+        ],
+      },
+      {
+        h: "Temperature, top-p and other settings",
+        p: [
+          "You will often see temperature next to top-p, also called nucleus sampling. Top-p keeps only the smallest group of tokens whose probabilities add up to a set share, such as 90%, and picks from those. Top-k keeps a fixed number of the most likely tokens. They all trade predictability against variety, and most guides suggest changing either temperature or top-p, not both at once.",
+          "Chat apps such as ChatGPT choose these settings for you. Developers set them through the API, and local tools like Ollama and LM Studio expose them in their settings.",
+        ],
+      },
+      {
+        h: "Try it yourself",
+        p: [
+          "Run a small open-weight model locally, or use a model playground, and ask for \"a name for a cosy café\" five times at temperature 0, then five times at 1.2. At 0 you will see the same name or nearly the same each time; at 1.2 you get a list of very different ideas, a few of them odd. It takes two minutes and shows exactly what the setting does.",
+        ],
+      },
+    ],
+  },
 };
 
 /** Terms with a full explanation get an indexed page; the rest are noindex. */
