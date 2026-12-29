@@ -14,6 +14,18 @@
 
 **Needs owner:** merge the PR (before Dec 30 00:30 UTC ideally; a later merge still publishes any past-dated post on that deploy). Request AdSense review around Jan 20-27.
 
+## Gradient theme A (2026-12-29, branch claude/project-thread-3nlxjl)
+
+**Goal:** restyle to the user's reference (coral-purple-blue gradient hero, flat illustration, bold sans, pill buttons, solid blue box) and fix the home headline layout shift (CLS 0.149 on slow phones).
+
+**Decision (owner, 2026-12-29):** option A. Morning becomes "gradient day" (white pages, violet-blue ink); night keeps Midnight Ink colours with a deep dusk gradient hero. Reason: closest to the reference while keeping a calm dark mode for bedtime reading. Mockups B (gradient everywhere) and C (hero only) rejected; all in project files ai-in-bed-previews/gradient-theme/.
+
+**Built:** one font, Plus Jakarta Sans via next/font (replaces Figtree, Fraunces, Newsreader); tokens --hero-grad and --feature; "Gradient theme (Dec 2026)" section at the end of app/globals.css; components/HeroScene.tsx (flat SVG, no JS) replaces HeroMoon on home; components/ScrollFlag.tsx sets html[data-scrolled] so the header is transparent over the hero only at the top.
+
+**Checked:** build + tsc pass. Home CLS on throttled phone (4x CPU, 1.6 Mbps): main 0.149 night / 0.014 morning, branch 0.000 / 0.000. Lesson page 0.043 unchanged (known slide-in shift).
+
+**Needs owner:** review and merge the PR.
+
 ## AdSense "Low value content" fix (2026-12-08, branch claude/project-thread-41yunf)
 
 **Goal:** get AdSense approved after the 2026-12-08 rejection ("Needs attention: Low value content", ads.txt Authorized).

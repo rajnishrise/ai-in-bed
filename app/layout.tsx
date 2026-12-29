@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Figtree, Fraunces, Newsreader } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import Link from "next/link";
 import { Header } from "@/components/Header";
 import { LogoMark, Wordmark } from "@/components/Logo";
@@ -9,27 +9,15 @@ import { JsonLd } from "@/components/JsonLd";
 import { InstallButton, ServiceWorker } from "@/components/Offline";
 import { WarmthToggle } from "@/components/WarmthToggle";
 import { SameLinkToTop } from "@/components/SameLinkToTop";
+import { ScrollFlag } from "@/components/ScrollFlag";
 import { ADSENSE_CLIENT } from "@/lib/ads";
 import { organization, website } from "@/lib/schema";
 import { INSTAGRAM_URL, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Night headings use Fraunces (soft, warm curves); morning headings and lesson text use Newsreader, a book serif.
-const body = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
-const display = Fraunces({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz", "SOFT"],
-  variable: "--font-fraunces",
-  display: "swap",
-});
-const book = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
+// One variable sans for everything (Dec 2026 gradient theme). next/font self-hosts it and sizes the
+// fallback font to match, so headlines don't jump when it loads.
+const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -63,7 +51,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0b1426" },
-    { media: "(prefers-color-scheme: light)", color: "#efe9df" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
   ],
 };
 
@@ -73,7 +61,7 @@ const themeScript = `try{var d=document.documentElement,t=localStorage.getItem('
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="night" data-scroll-behavior="smooth" className={`${body.variable} ${display.variable} ${book.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="night" data-scroll-behavior="smooth" className={sans.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Google AdSense. Ads appear only where <AdSlot> is placed (blog, Everyday AI, glossary); no Auto ads. */}
@@ -137,6 +125,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <TabBar />
         <ServiceWorker />
         <SameLinkToTop />
+        <ScrollFlag />
         <Analytics />
       </body>
     </html>
