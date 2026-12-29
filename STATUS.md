@@ -12,6 +12,18 @@
 
 **Needs owner:** review and merge the PR.
 
+## Traffic drop check (2026-12-29, branch claude/project-thread-b2j5ko)
+
+**Goal:** find why traffic fell in late December and fix what we can.
+
+**Found:** no deploy since PR #25 (prod 2026-12-08, Vercel success). Likely causes: holiday week; Google December 2026 core update (Dec 2-18); no new pages for 3 weeks; PR #25 noindexed 4 glossary pages that ranked on page 1 in Nov (Bias #1, Augmentation #1, Open-weight model #6, Temperature #10). Home page CLS 0.149 on a throttled phone was fixed by the gradient theme (above).
+
+**Decision (coordinator, 2026-12-29):** write full 400+ word versions of those 4 terms so they are indexed again. Reason: recovers page-1 rankings without adding thin pages before the AdSense re-review.
+
+**Built:** 4 entries in content/glossary-deep.ts (408-488 words each, updated 2026-12-29). Build + type check pass; all 4 are indexable and in the sitemap. Screens in project files ai-in-bed-previews/traffic-dec/.
+
+**Needs owner:** Search Console Compare screenshot (last 28 days vs previous, Pages tab); review + merge PR; then GSC Request indexing for the 4 term pages.
+
 ## AdSense "Low value content" fix (2026-12-08, branch claude/project-thread-41yunf)
 
 **Goal:** get AdSense approved after the 2026-12-08 rejection ("Needs attention: Low value content", ads.txt Authorized).
