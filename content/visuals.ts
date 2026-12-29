@@ -19,6 +19,37 @@ export type Visual = {
 };
 
 export const blogVisuals: Record<string, Visual> = {
+  "how-do-ai-image-generators-work": {
+    motifs: ["picture", "wand", "dice"],
+    alt: "Illustration of a picture frame between a magic wand and a die, standing for an image built up from random noise.",
+    figure: { graphic: "diffusion", caption: "A diffusion model starts from pure noise and removes a little at each step, guided by your prompt, until a picture appears." },
+  },
+  "will-ai-take-my-job": {
+    motifs: ["briefcase", "robot", "people"],
+    alt: "Illustration of a briefcase between a robot and a group of people, standing for how AI changes the tasks inside jobs.",
+  },
+  "how-to-spot-ai-generated-content": {
+    motifs: ["search", "eye", "mask"],
+    alt: "Illustration of a magnifying glass between an eye and a theatre mask, standing for checking whether a picture or video is real.",
+  },
+  "what-is-reinforcement-learning": {
+    motifs: ["target", "loop", "coin"],
+    alt: "Illustration of a target between a loop arrow and a coin, standing for an AI that learns by trial and error and earns rewards.",
+    figure: { graphic: "rl-loop", caption: "The reinforcement learning loop: the agent acts, the environment answers with a new state and a reward, and the agent learns to earn more reward." },
+  },
+  "how-to-use-ai-chatbots-safely": {
+    motifs: ["shield", "chat", "lock"],
+    alt: "Illustration of a shield between a chat bubble and a padlock, standing for using AI chatbots while keeping your data private.",
+  },
+  "what-is-agi": {
+    motifs: ["brain", "globe", "rocket"],
+    alt: "Illustration of a brain between a globe and a rocket, standing for AI that could handle most thinking tasks across every field.",
+  },
+  "what-is-a-vector-database": {
+    motifs: ["database", "scatter", "search"],
+    alt: "Illustration of a database between a scatter of points and a magnifying glass, standing for searching stored embeddings by meaning.",
+    figure: { graphic: "embeddings", caption: "Embeddings place similar meanings close together; a vector database finds the points nearest to your question." },
+  },
   "what-is-a-large-language-model": {
     motifs: ["tokens", "brain", "books"],
     alt: "Illustration of a string of word tokens between a brain and a stack of books, standing for a language model that learned from huge amounts of text.",

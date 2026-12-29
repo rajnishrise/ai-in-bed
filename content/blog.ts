@@ -9,6 +9,8 @@
 
 import { morePosts } from "./blog-more";
 import { newPosts } from "./blog-new";
+import { isLive } from "./publish";
+import { scheduledPosts } from "./blog-scheduled";
 
 export type BlogBlock = string | string[] | { ol: string[] } | { tip: string };
 
@@ -34,7 +36,7 @@ export type BlogPost = {
   sources: { title: string; url: string; by: string; note?: string }[];
 };
 
-export const posts: BlogPost[] = [
+const allPosts: BlogPost[] = [
   {
     slug: "how-does-chatgpt-work",
     title: "How does ChatGPT work?",
@@ -900,7 +902,11 @@ export const posts: BlogPost[] = [
   },
   ...morePosts,
   ...newPosts,
+  ...scheduledPosts,
 ];
+
+/** Live posts only: a post dated in the future stays hidden until that day (content/publish.ts). */
+export const posts: BlogPost[] = allPosts.filter((p) => isLive(p.published));
 
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 

@@ -1,5 +1,19 @@
 # Status
 
+## Scheduled blog posts until AdSense re-review (2026-12-29, branch claude/project-thread-1z5rxz)
+
+**Goal:** publish 1-2 quality posts a week (no bursts) until the AdSense Request review, without manual work each week.
+
+**Decision:** option A (coordinator applied the recommended pick 2026-12-29 after the owner asked for the next set of blogs): write all posts now, one review, auto-release. Reason: one review, nothing to merge weekly, Google only sees each post on its date.
+
+**Built:** content/blog-scheduled.ts (7 posts), content/publish.ts (`isLive`: posts and changelog entries dated after the build day, UTC, are left out of the build; `PUBLISH_ALL=1` previews all), changelog entry per post, visuals per post, scripts/due-posts.mjs, .github/workflows/scheduled-publish.yml (00:30 UTC daily: if a post is due, commits a line to .github/publish-log.txt on main so Vercel rebuilds, waits until the URL returns 200, then IndexNow; fails loudly if not live after 15 min).
+
+**Calendar:** Dec 30 image generators; Jan 2 will AI take my job; Jan 6 spot AI content; Jan 9 reinforcement learning; Jan 13 chatbot safety; Jan 16 AGI; Jan 20 vector databases.
+
+**Checked:** type check + build pass; with PUBLISH_ALL all 7 render and all 49 internal links return 200; normal build (Dec 29) hides them everywhere (404, not in sitemap/RSS/llms/new/blog).
+
+**Needs owner:** merge the PR (before Dec 30 00:30 UTC ideally; a later merge still publishes any past-dated post on that deploy). Request AdSense review around Jan 20-27.
+
 ## Gradient theme A (2026-12-29, branch claude/project-thread-3nlxjl)
 
 **Goal:** restyle to the user's reference (coral-purple-blue gradient hero, flat illustration, bold sans, pill buttons, solid blue box) and fix the home headline layout shift (CLS 0.149 on slow phones).
