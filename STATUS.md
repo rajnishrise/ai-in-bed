@@ -1,14 +1,18 @@
 # Status
 
-## Weekly blog posts until AdSense re-review (2026-12-09, branch claude/project-thread-1z5rxz)
+## Scheduled blog posts until AdSense re-review (2026-12-29, branch claude/project-thread-1z5rxz)
 
-**Goal:** publish 1-2 quality posts a week (no bursts) from mid-Dec to early Jan 2027, then Request review in AdSense (~Jan 6-8).
+**Goal:** publish 1-2 quality posts a week (no bursts) until the AdSense Request review, without manual work each week.
 
-**Proposed calendar (awaiting owner OK):** Dec 11 How AI image generators work; Dec 15 Will AI take my job?; Dec 18 How to spot AI images, video and text; Dec 22 What is reinforcement learning?; Dec 29 Using AI chatbots safely and privately; Jan 2 What is AGI?; Jan 5 What is a vector database?
+**Decision:** option A (coordinator applied the recommended pick 2026-12-29 after the owner asked for the next set of blogs): write all posts now, one review, auto-release. Reason: one review, nothing to merge weekly, Google only sees each post on its date.
 
-**Automation options:** A (pick) write all 7 now, one review PR, posts hidden until their date, scheduled GitHub Action pushes a small commit on post days so Vercel rebuilds; B weekly Claude routine drafts next post and opens a PR, owner merges each week.
+**Built:** content/blog-scheduled.ts (7 posts), content/publish.ts (`isLive`: posts and changelog entries dated after the build day, UTC, are left out of the build; `PUBLISH_ALL=1` previews all), changelog entry per post, visuals per post, scripts/due-posts.mjs, .github/workflows/scheduled-publish.yml (00:30 UTC daily: if a post is due, commits a line to .github/publish-log.txt on main so Vercel rebuilds, waits until the URL returns 200, then IndexNow; fails loudly if not live after 15 min).
 
-**Next:** owner picks A or B and OKs topics, then build.
+**Calendar:** Dec 30 image generators; Jan 2 will AI take my job; Jan 6 spot AI content; Jan 9 reinforcement learning; Jan 13 chatbot safety; Jan 16 AGI; Jan 20 vector databases.
+
+**Checked:** type check + build pass; with PUBLISH_ALL all 7 render and all 49 internal links return 200; normal build (Dec 29) hides them everywhere (404, not in sitemap/RSS/llms/new/blog).
+
+**Needs owner:** merge the PR (before Dec 30 00:30 UTC ideally; a later merge still publishes any past-dated post on that deploy). Request AdSense review around Jan 20-27.
 
 ## AdSense "Low value content" fix (2026-12-08, branch claude/project-thread-41yunf)
 

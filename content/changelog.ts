@@ -1,3 +1,5 @@
+import { isLive } from "./publish";
+
 /** Release notes for the "What's new" page. Newest first. Lessons are "level/slug". */
 export type Release = {
   date: string;
@@ -6,7 +8,64 @@ export type Release = {
   lessons: string[];
 };
 
-export const releases: Release[] = [
+const allReleases: Release[] = [
+  // Scheduled: hidden until their date (content/publish.ts).
+  {
+    date: "2027-01-20",
+    title: "New on the blog: what is a vector database?",
+    notes: [
+      "A plain-English guide to vector databases: how search by meaning works, why RAG chatbots need one, and open-source options like pgvector, Chroma and FAISS.",
+    ],
+    lessons: [],
+  },
+  {
+    date: "2027-01-16",
+    title: "New on the blog: what is AGI?",
+    notes: [
+      "What artificial general intelligence means, why labs define it differently, what today's AI still can't do, and why nobody knows when it arrives.",
+    ],
+    lessons: [],
+  },
+  {
+    date: "2027-01-13",
+    title: "New on the blog: is it safe to use AI chatbots?",
+    notes: [
+      "What happens to your chats, what never to type in, how to turn off training on your data, and how to stay safe with AI agents.",
+    ],
+    lessons: [],
+  },
+  {
+    date: "2027-01-09",
+    title: "New on the blog: what is reinforcement learning?",
+    notes: [
+      "How AI learns by trial and error, from AlphaGo to the way chatbots and reasoning models are tuned, and what goes wrong when rewards are badly designed.",
+    ],
+    lessons: [],
+  },
+  {
+    date: "2027-01-06",
+    title: "New on the blog: how to spot AI-generated images, video and text",
+    notes: [
+      "Visual clues, why AI text detectors can't be trusted, how Content Credentials and SynthID work, and a 60-second checklist before you share.",
+    ],
+    lessons: [],
+  },
+  {
+    date: "2027-01-02",
+    title: "New on the blog: will AI take my job?",
+    notes: [
+      "What studies from the World Economic Forum, the ILO and Stanford actually show, which tasks are most exposed, and practical steps to take now.",
+    ],
+    lessons: [],
+  },
+  {
+    date: "2026-12-30",
+    title: "New on the blog: how do AI image generators work?",
+    notes: [
+      "Diffusion models explained simply: how image generators turn random noise into a picture, how your prompt steers it, and why hands and text go wrong.",
+    ],
+    lessons: [],
+  },
   {
     date: "2026-12-08",
     title: "Two new comparisons, a printable cheat sheet and an open licence",
@@ -142,5 +201,9 @@ export const releases: Release[] = [
   },
 ];
 
+/** Live release notes only: a note dated in the future appears on its day. */
+export const releases: Release[] = allReleases.filter((r) => isLive(r.date));
+
 /** Lessons from the latest release that added any, marked "New" in lesson lists. */
 export const newLessonKeys = new Set(releases.find((r) => r.lessons.length)?.lessons);
+

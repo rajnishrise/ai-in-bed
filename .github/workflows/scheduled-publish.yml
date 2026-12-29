@@ -1,0 +1,63 @@
+# Publishes blog posts written in advance on their date.
+#
+# Posts with a future `published` date are left out of the build
+# (content/publish.ts). Every morning this checks whether a post is due today
+# (UTC). If one is, it pushes a one-line commit to main, Vercel rebuilds the
+# site, the post goes live, and search engines are pinged via IndexNow.
+# If the post isn't live 15 minutes later, the run fails and GitHub emails you.
+name: Scheduled publish
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # 00:30 UTC daily (6:00 in India)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scheduled-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find posts due today
+        id: due
+        run: |
+          today=$(date -u +%F)
+          slugs=$(node scripts/due-posts.mjs "$today")
+          echo "today=$today" >> "$GITHUB_OUTPUT"
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+          if [ -z "$slugs" ]; then echo "Nothing due on $today."; else echo "Due on $today: $slugs"; fi
+
+      - name: Push a commit so Vercel rebuilds
+        if: steps.due.outputs.slugs != ''
+        run: |
+          echo "${{ steps.due.outputs.today }} ${{ steps.due.outputs.slugs }}" >> .github/publish-log.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/publish-log.txt
+          git commit -m "Publish scheduled post: ${{ steps.due.outputs.slugs }}"
+          git push origin HEAD:main
+
+      - name: Wait until the post is live
+        if: steps.due.outputs.slugs != ''
+        run: |
+          for slug in ${{ steps.due.outputs.slugs }}; do
+            url="https://www.aiinbed.com/blog/$slug"
+            for i in $(seq 1 30); do
+              code=$(curl -s -o /dev/null -w "%{http_code}" "$url")
+              if [ "$code" = "200" ]; then echo "Live: $url"; continue 2; fi
+              sleep 30
+            done
+            echo "::error::$url still not live after 15 minutes (last status $code). Check the Vercel deployment."
+            exit 1
+          done
+
+      - name: Tell search engines (IndexNow)
+        if: steps.due.outputs.slugs != ''
+        run: node scripts/indexnow.mjs https://www.aiinbed.com
